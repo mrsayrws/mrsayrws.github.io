@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 10 Glass Centered Taskbar — transparent glass, centered icons — Mr Sayrws</title>
+<meta name="description" content="A stable Windows 10 taskbar mod: 100% transparent glass and centered app icons using StartIsBack settings plus a small custom Win32 + UI Automation centering tool, with automatic registry backups.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="Windows 10 taskbar, glass taskbar, centered taskbar icons, StartIsBack, TaskbarCenterIcons crash, CenterTaskbar, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/win10-taskbar/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="Windows 10 Glass Centered Taskbar — transparent glass, centered icons">
+<meta property="og:description" content="A stable Windows 10 taskbar mod: 100% transparent glass and centered app icons using StartIsBack settings plus a small custom Win32 + UI Automation centering tool, with automatic registry backups.">
+<meta property="og:url" content="https://mrsayrws.github.io/win10-taskbar/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Windows 10 Glass Centered Taskbar — transparent glass, centered icons">
+<meta name="twitter:description" content="A stable Windows 10 taskbar mod: 100% transparent glass and centered app icons using StartIsBack settings plus a small custom Win32 + UI Automation centering tool, with automatic registry backups.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Windows 10 Glass Centered Taskbar",
+  "description": "A stable Windows 10 taskbar mod: 100% transparent glass and centered app icons using StartIsBack settings plus a small custom Win32 + UI Automation centering tool, with automatic registry backups.",
+  "url": "https://mrsayrws.github.io/win10-taskbar/",
+  "codeRepository": "https://github.com/mrsayrws/win10-glass-centered-taskbar",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "C#",
+  "license": "MIT",
+  "sameAs": [
+    "https://github.com/mrsayrws/win10-glass-centered-taskbar"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Windows desktop & developer tools</p>
+<div class="kicker">Free · Windows 10 · StartIsBack 2.9.20 · MIT</div>
+<h1>Glass taskbar.<br><span>Centered icons. No crash loop.</span></h1>
+<p class="lead">A stable way to get a 100% transparent glass taskbar with centered app icons on Windows 10 — without the <code>explorer.exe</code> crash loop caused by StartIsBack 2.9.20's <code>TaskbarCenterIcons</code>.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/win10-glass-centered-taskbar" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/win10-glass-centered-taskbar/blob/main/README.md" rel="noopener">README</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Tested on</th><td>Windows 10 Pro 22H2 (build 19045) with StartIsBack 2.9.20</td></tr>
+  <tr><th scope="row">Admin</th><td>Not required — HKCU-only registry changes</td></tr>
+  <tr><th scope="row">Stack</th><td>C# (<code>CenterTaskbar.exe</code>) + PowerShell / BAT launchers</td></tr>
+  <tr><th scope="row">Licence</th><td>MIT</td></tr>
+</table>
+
+<h2>01 // the problem it solves</h2>
+<p>
+  On Windows 10 with StartIsBack 2.9.20, enabling StartIsBack's
+  <code>TaskbarCenterIcons</code> can trigger repeated crashes:
+  <code>explorer.exe - Fail Fast Exception</code> and “the shell stopped
+  unexpectedly and explorer.exe was restarted”. This project keeps the look and
+  splits responsibilities instead:
+</p>
+<table class="facts">
+  <tr><th scope="row">Glass + transparency</th><td>Windows transparency + StartIsBack <code>TaskbarBlur</code> / <code>TaskbarAlpha</code> — native rendering, stable.</td></tr>
+  <tr><th scope="row">Centered icons</th><td>A small custom <code>CenterTaskbar.exe</code> (Win32 + UI Automation) — avoids StartIsBack's crash-prone centering flag.</td></tr>
+</table>
+
+<h2>02 // quick start</h2>
+<ol>
+  <li>Clone or download the repository.</li>
+  <li>Double-click <strong>Set-Taskbar.bat</strong>.</li>
+  <li>Explorer restarts, glass transparency is applied, and <code>CenterTaskbar.exe</code> starts.</li>
+</ol>
+<p>
+  Every run of <code>Set-Taskbar.ps1</code> exports <code>.reg</code> backups to
+  <code>taskbar-backup/</code> before changing anything:
+  <code>personalize-&lt;timestamp&gt;.reg</code>,
+  <code>advanced-&lt;timestamp&gt;.reg</code> and
+  <code>startisback-&lt;timestamp&gt;.reg</code>. Restore with
+  <code>reg import</code> and an Explorer restart.
+</p>
+
+<h2>03 // what gets changed (HKCU)</h2>
+<table class="facts">
+  <tr><th scope="row">EnableTransparency</th><td><code>1</code> — enables Windows transparency.</td></tr>
+  <tr><th scope="row">UseOLEDTaskbarTransparency</th><td><code>1</code> — more transparent taskbar.</td></tr>
+  <tr><th scope="row">TaskbarAcrylicOpacity</th><td>Removed — avoids conflicting acrylic opacity overrides.</td></tr>
+  <tr><th scope="row">TaskbarBlur / TaskbarAlpha</th><td><code>2</code> / <code>0</code> — glass blur and 100% transparent StartIsBack taskbar.</td></tr>
+  <tr><th scope="row">TaskbarCenterIcons</th><td>Removed — intentionally not used; it was the crash source on this setup.</td></tr>
+</table>
+
+<h2>04 // how the centering tool works</h2>
+<p><code>CenterTaskbar.exe</code> is a tiny background Win32 app (no window, single-instance mutex). Every 250 ms it:</p>
+<ol>
+  <li>Finds <code>Shell_TrayWnd</code> → <code>ReBarWindow32</code> → <code>MSTaskSwWClass</code> / <code>MSTaskListWClass</code>.</li>
+  <li>Measures the real task button bounds through UI Automation.</li>
+  <li>Computes the centered X offset in the available task area, excluding the tray.</li>
+  <li>Repositions <code>MSTaskSwWClass</code> with <code>SetWindowPos</code> only when needed.</li>
+</ol>
+<p>It registers itself under <code>HKCU\...\Run</code> so centering survives reboots. To stop it, kill <code>CenterTaskbar.exe</code> and delete the <code>CenterTaskbar</code> Run value.</p>
+
+<h2>05 // honest limits</h2>
+<ul>
+  <li><strong>Windows 10 only</strong> — Windows 11 has native centering; this targets Windows 10 + StartIsBack.</li>
+  <li><strong>StartIsBack is required</strong> for the exact glass/alpha recipe; <code>CenterTaskbar.exe</code> works without it but transparency will differ.</li>
+  <li>Centering measures task buttons through UI Automation; exotic taskbar layouts or mods may need tweaks.</li>
+</ul>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/spicetify-fix/">
+    <h3>Spicetify Fix — User Mode</h3>
+    <p>Tiny launcher that runs the official Spicetify installer in a non-elevated context on locked-down Windows images.</p>
+  </a>
+  <a class="card" href="/rustyfiles/">
+    <h3>rustyfiles — Welpeper Live fork</h3>
+    <p>Fork of the rustyfiles file manager and shell that teaches its transparent desktop cover to recognise Welpeper Live live wallpapers.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

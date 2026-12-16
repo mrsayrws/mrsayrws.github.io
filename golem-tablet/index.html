@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLEM TABLET — Android tablet diagnostics for Windows — Mr Sayrws</title>
+<meta name="description" content="GOLEM TABLET is a free Windows toolkit for Android tablet diagnostics: USB and ADB operations, fastboot, AT commands, Samsung and Qualcomm firmware validation and driver checks — inspect only, never flashes.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="GOLEM TABLET, Android diagnostics, ADB, fastboot, Samsung firmware validation, Qualcomm EDL, MediaTek AT, Windows, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/golem-tablet/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="GOLEM TABLET — Android tablet diagnostics for Windows">
+<meta property="og:description" content="GOLEM TABLET is a free Windows toolkit for Android tablet diagnostics: USB and ADB operations, fastboot, AT commands, Samsung and Qualcomm firmware validation and driver checks — inspect only, never flashes.">
+<meta property="og:url" content="https://mrsayrws.github.io/golem-tablet/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/projects/golem-tablet/devices.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GOLEM TABLET — Android tablet diagnostics for Windows">
+<meta name="twitter:description" content="GOLEM TABLET is a free Windows toolkit for Android tablet diagnostics: USB and ADB operations, fastboot, AT commands, Samsung and Qualcomm firmware validation and driver checks — inspect only, never flashes.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/projects/golem-tablet/devices.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GOLEM TABLET",
+  "description": "GOLEM TABLET is a free Windows toolkit for Android tablet diagnostics: USB and ADB operations, fastboot, AT commands, Samsung and Qualcomm firmware validation and driver checks — inspect only, never flashes.",
+  "url": "https://mrsayrws.github.io/golem-tablet/",
+  "codeRepository": "https://github.com/mrsayrws/GOLEM-TABLET",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "C#",
+  "license": "MIT",
+  "softwareVersion": "1.0.0",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "DeveloperApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/GOLEM-TABLET"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Windows desktop & developer tools</p>
+<div class="kicker">Free · Windows 10+ x64 · v1.0.0 · MIT</div>
+<h1>Android tablet diagnostics.<br><span>Inspect, never flash.</span></h1>
+<p class="lead">Windows desktop tooling for Android tablet diagnostics: USB/PnP inventory, ADB operations, AT-command diagnostics, driver inspection, firmware-package validation and a local session log. Clean-room, local-only, with no telemetry and no HTTP client.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/GOLEM-TABLET/releases" rel="noopener">Download 1.0.0 (win-x64 zip)</a>
+  <a class="btn" href="https://github.com/mrsayrws/GOLEM-TABLET" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/GOLEM-TABLET/blob/main/docs/FEATURES.md" rel="noopener">Feature status</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platform</th><td>Windows 10 1607 or later (x64), self-contained .NET 8 build</td></tr>
+  <tr><th scope="row">Stack</th><td>C# · WPF · .NET 8 · xUnit tests</td></tr>
+  <tr><th scope="row">Version</th><td>1.0.0</td></tr>
+  <tr><th scope="row">Licence</th><td>MIT</td></tr>
+  <tr><th scope="row">Download</th><td>GOLEM-TABLET-1.0.0-win-x64.zip on <a href="https://github.com/mrsayrws/GOLEM-TABLET/releases">Releases</a></td></tr>
+  <tr><th scope="row">Optional tools</th><td><code>adb.exe</code> and <code>fastboot.exe</code> from Android SDK platform-tools; vendor USB/modem drivers</td></tr>
+</table>
+
+<figure>
+  <img src="/assets/projects/golem-tablet/devices.png" alt="GOLEM TABLET Devices page listing a connected Android device with its connection mode, identity and driver status">
+  <figcaption>Devices: USB/PnP inventory with connection mode, identity and driver status.</figcaption>
+</figure>
+
+<h2>01 // what it does</h2>
+<table class="facts">
+  <tr><th scope="row">Devices</th><td>Enumerates USB/PnP devices and classifies the connection mode: ADB, fastboot, Samsung download, Qualcomm EDL, MediaTek preloader, serial/AT or mass storage. Shows identity and driver status.</td></tr>
+  <tr><th scope="row">ADB</th><td>Finds <code>adb.exe</code> (configured path or <code>PATH</code>), lists devices, runs curated diagnostics, shell commands and reboot actions, manages packages, installs or extracts APKs, captures screenshots and 20-second recordings, pushes and pulls files.</td></tr>
+  <tr><th scope="row">Fastboot</th><td>Lists bootloader devices, reads <code>getvar all</code> into a key/value table, reboots to system / bootloader / recovery / fastbootd. Never flashes.</td></tr>
+  <tr><th scope="row">Samsung</th><td>Validates <code>.tar</code> / <code>.tar.md5</code> firmware packages: TAR walk, AP/BL/CP/CSC component classification and embedded MD5 verification.</td></tr>
+  <tr><th scope="row">Qualcomm</th><td>Validates EDL firmware folders: <code>rawprogram*.xml</code>, <code>patch*.xml</code>, declared partitions and the firehose programmer.</td></tr>
+  <tr><th scope="row">MediaTek</th><td>AT console over a COM port with presets for identity, model, revision, serial, signal and registration.</td></tr>
+  <tr><th scope="row">Drivers</th><td>Reads <code>ConfigManagerErrorCode</code> for USB devices, explains problems, reports elevation state and never installs anything.</td></tr>
+  <tr><th scope="row">Logs</th><td>Timestamped, severity-filtered session log with redaction of credentials and subscriber identifiers; clear and export.</td></tr>
+</table>
+
+<div class="shots">
+  <figure>
+    <img src="/assets/projects/golem-tablet/samsung-validation.png" alt="GOLEM TABLET validating a Samsung firmware package, showing component classification and MD5 verification">
+    <figcaption>Samsung firmware validation: TAR walk, components and MD5 check.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/projects/golem-tablet/devices.png" alt="GOLEM TABLET device details">
+    <figcaption>Connection mode and driver state are reported instead of guessed.</figcaption>
+  </figure>
+</div>
+
+<h2>02 // what is not implemented</h2>
+<p>
+  Flashing — Samsung Odin, Qualcomm firehose, Spreadtrum download mode — is
+  <strong>not</strong> implemented. Each of those workflows depends on proprietary,
+  per-OEM tooling or protocol details that cannot be reproduced or redistributed
+  here, so GOLEM TABLET validates packages and detects devices instead of
+  pretending to flash them. The affected pages say so explicitly.
+</p>
+
+<h2>03 // privacy and network behaviour</h2>
+<ul>
+  <li>No update service, no updater, no telemetry, no analytics, no crash reporting.</li>
+  <li>No HTTP or TCP client anywhere in the application; settings and logs are local files.</li>
+  <li>The only outbound action is opening the project URL in the default browser when you click <strong>Open GitHub profile</strong> on the About page.</li>
+  <li>Administrator rights are not required to start; driver detail may be reduced without elevation and the app reports that state.</li>
+</ul>
+
+<h2>04 // build from source</h2>
+<pre><code>dotnet build .\Golem.Tablet.sln -c Release
+dotnet test  .\Golem.Tablet.sln -c Release
+dotnet run   --project .\src\Golem.Tablet\Golem.Tablet.csproj -c Release</code></pre>
+
+<h2>05 // honest status</h2>
+<p>
+  Version 1.0.0 was built and tested on Windows 10 x64 with .NET SDK 8.0.427.
+  No Android hardware was attached during verification; hardware-dependent paths
+  are marked as untested in <a href="https://github.com/mrsayrws/GOLEM-TABLET/blob/main/docs/FEATURES.md">docs/FEATURES.md</a>.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/golem-link/">
+    <h3>GOLEM LINK</h3>
+    <p>LAN-only P2P workstation link for two machines: telemetry, task offload, storage shares, clipboard relay and self-updates between Windows and Linux.</p>
+  </a>
+  <a class="card" href="/rdb/">
+    <h3>RDB</h3>
+    <p>Private Windows sandbox workflow: an ephemeral GitHub Actions runner reachable over a private Tailscale tailnet for interactive lab work.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

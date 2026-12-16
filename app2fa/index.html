@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App2FA — offline TOTP authenticator for Windows with an encrypted vault — Mr Sayrws</title>
+<meta name="description" content="App2FA is a self-contained Windows TOTP authenticator built with C# and WinForms on .NET 8: RFC 6238 codes, an AES-256-GCM vault protected by a PIN-derived key, QR import and audible refresh prompts — offline only.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="App2FA, Secure2FA, TOTP authenticator, offline 2FA, AES-256-GCM, PBKDF2, WinForms, .NET 8, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/app2fa/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="App2FA — offline TOTP authenticator for Windows with an encrypted vault">
+<meta property="og:description" content="App2FA is a self-contained Windows TOTP authenticator built with C# and WinForms on .NET 8: RFC 6238 codes, an AES-256-GCM vault protected by a PIN-derived key, QR import and audible refresh prompts — offline only.">
+<meta property="og:url" content="https://mrsayrws.github.io/app2fa/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App2FA — offline TOTP authenticator for Windows with an encrypted vault">
+<meta name="twitter:description" content="App2FA is a self-contained Windows TOTP authenticator built with C# and WinForms on .NET 8: RFC 6238 codes, an AES-256-GCM vault protected by a PIN-derived key, QR import and audible refresh prompts — offline only.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "App2FA",
+  "description": "App2FA is a self-contained Windows TOTP authenticator built with C# and WinForms on .NET 8: RFC 6238 codes, an AES-256-GCM vault protected by a PIN-derived key, QR import and audible refresh prompts — offline only.",
+  "url": "https://mrsayrws.github.io/app2fa/",
+  "codeRepository": "https://github.com/mrsayrws/App2FA",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "C#",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "SecurityApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/App2FA"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Security & forensics</p>
+<div class="kicker">Offline TOTP vault · Windows 10/11 · .NET 8 WinForms</div>
+<h1>Offline 2FA codes.<br><span>In an encrypted vault.</span></h1>
+<p class="lead">A self-contained Windows TOTP authenticator in C# and WinForms on .NET 8. It keeps 2FA secrets in a local encrypted vault, generates RFC 6238 codes, imports accounts from <code>otpauth://</code> URIs or QR images, and plays a short sound when codes refresh.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/App2FA" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="/blog/totp-vault-dotnet.html">Read: building a TOTP vault in .NET</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platform</th><td>Windows 10/11 (WinForms); .NET 8 SDK to build</td></tr>
+  <tr><th scope="row">Stack</th><td>C# · WinForms · .NET 8</td></tr>
+  <tr><th scope="row">Vault</th><td><code>%APPDATA%\Secure2FA\vault.dat</code> — AES-256-GCM, key from PIN via PBKDF2-SHA512 (300,000 iterations, 32-byte salt)</td></tr>
+  <tr><th scope="row">Run</th><td><code>dotnet run --project Secure2FA\Secure2FA.csproj -c Release</code></td></tr>
+  <tr><th scope="row">Licence</th><td>No licence file — source published for reference; contact the author before redistributing</td></tr>
+</table>
+
+<h2>01 // features</h2>
+<ul>
+  <li><strong>Standard TOTP</strong> — RFC 6238 codes from <code>TotpEngine</code>, compatible with Google Authenticator, Authy, 1Password and others.</li>
+  <li><strong>Encrypted vault</strong> — one file at <code>%APPDATA%\Secure2FA\vault.dat</code>, encrypted with AES-256-GCM. The key is derived from your PIN with PBKDF2-SHA512 (300,000 iterations, 32-byte salt); the container then gets a light XOR obfuscation pass.</li>
+  <li><strong>QR import</strong> — paste an <code>otpauth://</code> URI, paste a QR image, or drop image files onto the window (<code>QrEngine</code>).</li>
+  <li><strong>Unlock screen</strong> — PIN gate with an attempt counter, temporary lockout and a basic debugger check.</li>
+  <li><strong>Account grid</strong> — searchable list with live codes, countdown and delete.</li>
+  <li><strong>Audible refresh prompts</strong> when codes roll over.</li>
+  <li><strong>Offline only</strong> — no network client, no cloud sync, no telemetry.</li>
+</ul>
+
+<h2>02 // using the vault</h2>
+<ol>
+  <li>First launch asks for the vault PIN.</li>
+  <li>Add an account by pasting an <code>otpauth://totp/...</code> URI, pressing <strong>Ctrl+V</strong> with a QR image in the clipboard, or dragging QR images onto the window.</li>
+  <li>Codes refresh every 30 seconds; the app plays a short tone on refresh.</li>
+  <li>The vault is saved automatically after each change.</li>
+</ol>
+<p>
+  <strong>Backups:</strong> copy <code>%APPDATA%\Secure2FA\vault.dat</code>
+  somewhere safe. Without the PIN the file is unreadable — there is no recovery
+  code, no password reset and no export feature. If you lose the PIN, the secrets
+  are gone.
+</p>
+
+<div class="warn">
+  <strong>Security notes — read this.</strong> App2FA is a personal tool, not a
+  hardened password manager. The PIN check is a hard-coded constant in
+  <code>CryptoEngine.cs</code>, and the vault key is derived from the PIN you
+  type: anyone who can read the source and knows the constant can attempt to
+  open a vault. Change the constant (and rebuild) before storing real accounts,
+  or keep the vault on a machine where the source is not available. A fixed
+  application “pepper” is compiled into the binary and is not a secret. AES-GCM
+  keys live in process memory while unlocked, and the debugger check is a speed
+  bump, not anti-tamper. There is no backup, export or recovery. For accounts you
+  cannot afford to lose, use a maintained authenticator with encrypted backup and
+  recovery (Bitwarden, 1Password, Aegis, etc.).
+</div>
+
+<h2>03 // build</h2>
+<pre><code>dotnet run     --project Secure2FA\Secure2FA.csproj -c Release
+dotnet publish Secure2FA\Secure2FA.csproj -c Release -r win-x64 --self-contained false</code></pre>
+<p>There is no solution file; build the single project directly, or open <code>Secure2FA.csproj</code> in Visual Studio 2022.</p>
+
+<h2>04 // why a hard-coded PIN check matters</h2>
+<p>
+  The design of the vault, the AES-GCM and PBKDF2 choices and the exact failure
+  mode of the PIN check are covered in
+  <a href="/blog/totp-vault-dotnet.html">Building a TOTP vault in .NET</a>.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/stopstealer/">
+    <h3>StopStealer (HellStorm)</h3>
+    <p>Real-time Windows blocker for token grabbers and infostealers: memory signatures, process guard, browser and Discord monitoring.</p>
+  </a>
+  <a class="card" href="/linuxreaderpro/">
+    <h3>LinuxReader Pro</h3>
+    <p>Read-only Windows workbench for disk images and drives: ext/NTFS/FAT/ISO browsing, deleted-file recovery, imaging and Hikvision DVR export.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

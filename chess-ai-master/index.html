@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess AI Master — Stockfish 19 NNUE in your browser for Chess.com analysis — Mr Sayrws</title>
+<meta name="description" content="Chess AI Master is a browser extension that runs Stockfish 19 NNUE locally in WebAssembly to analyse Chess.com positions, draw best-move arrows, grade moves and play through the site input pipeline with every move proven legal. Analysis and unrated play only.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="Chess AI Master, Stockfish 19, NNUE, Chess.com extension, chess analysis, browser extension, WebAssembly, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/chess-ai-master/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="Chess AI Master — Stockfish 19 NNUE in your browser for Chess.com analysis">
+<meta property="og:description" content="Chess AI Master is a browser extension that runs Stockfish 19 NNUE locally in WebAssembly to analyse Chess.com positions, draw best-move arrows, grade moves and play through the site input pipeline with every move proven legal. Analysis and unrated play only.">
+<meta property="og:url" content="https://mrsayrws.github.io/chess-ai-master/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chess AI Master — Stockfish 19 NNUE in your browser for Chess.com analysis">
+<meta name="twitter:description" content="Chess AI Master is a browser extension that runs Stockfish 19 NNUE locally in WebAssembly to analyse Chess.com positions, draw best-move arrows, grade moves and play through the site input pipeline with every move proven legal. Analysis and unrated play only.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chess AI Master",
+  "description": "Chess AI Master is a browser extension that runs Stockfish 19 NNUE locally in WebAssembly to analyse Chess.com positions, draw best-move arrows, grade moves and play through the site input pipeline with every move proven legal. Analysis and unrated play only.",
+  "url": "https://mrsayrws.github.io/chess-ai-master/",
+  "codeRepository": "https://github.com/mrsayrws/chess-ai-master",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "JavaScript",
+  "softwareVersion": "5.1.2",
+  "operatingSystem": "Chrome, Edge, Brave",
+  "applicationCategory": "GameApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/chess-ai-master"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Android, browser & games</p>
+<div class="kicker">Browser extension · Chrome / Edge / Brave · v5.1.2 · analysis only</div>
+<h1>Stockfish 19 NNUE.<br><span>Inside your browser.</span></h1>
+<p class="lead">A browser extension for Chess.com that runs Stockfish 19 NNUE locally in WebAssembly, analyses every position in real time, draws best-move arrows on the board, and can play moves through Chess.com's own input pipeline — with every move proven legal first.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/chess-ai-master/releases/latest" rel="noopener">Download v5.1.2</a>
+  <a class="btn" href="https://github.com/mrsayrws/chess-ai-master" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/chess-ai-master/blob/main/README.md" rel="noopener">Full README</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platform</th><td>Chrome / Edge / Brave (MV3, loaded unpacked — not in the Chrome Web Store). Firefox is not supported.</td></tr>
+  <tr><th scope="row">Stack</th><td>Plain JavaScript — no build step, no runtime dependency</td></tr>
+  <tr><th scope="row">Version</th><td>5.1.2 (live-games fix release)</td></tr>
+  <tr><th scope="row">Engine</th><td>Stockfish 19 NNUE (WASM) — Lite 1.8 MB bundled by default; Full NNUE 99 MB attached to the GitHub Release</td></tr>
+  <tr><th scope="row">Permissions</th><td><code>storage</code>, <code>notifications</code>, <code>activeTab</code> only — no analytics, no remote code, no external server</td></tr>
+  <tr><th scope="row">Licence</th><td>ISC (Stockfish is GPLv3)</td></tr>
+</table>
+
+<div class="warn">
+  <strong>Use this for analysis, not for rated or tournament games.</strong>
+  Auto-play and real-time engine assistance are considered cheating on
+  Chess.com and in every competition — accounts get closed for it. This project
+  is not affiliated with, endorsed by or supported by Chess.com. Use it in
+  unrated games, against the computer, on puzzles, or to review your own
+  finished games.
+</div>
+
+<figure>
+  <img src="/assets/projects/chess-ai-master/banner.svg" alt="Chess AI Master banner — Stockfish 19 NNUE for Chess.com">
+  <figcaption>Stockfish 19 NNUE, bundled inside the extension — no account, no server, no requests leaving your browser.</figcaption>
+</figure>
+
+<h2>01 // features</h2>
+<ul>
+  <li><strong>Stockfish 19 NNUE (local):</strong> runs as WebAssembly inside the extension. The Lite NNUE (1.8 MB) is bundled by default; switch to the Full NNUE (99 MB, stronger) in Settings — it is attached to the GitHub Release because of its size.</li>
+  <li><strong>Every move is proven legal:</strong> the extension keeps its own perft-verified chess rules engine, and only sends a move to the board when the site's own legal-move list allows it too. The last-ditch fallback is a rules-checked legal move, never a random square.</li>
+  <li><strong>Never freezes, never leaves a gap:</strong> a stalled search is stopped, the worker is restarted and a safe local move is played. A slow strong search is never killed early — only a truly hung search is rescued.</li>
+  <li><strong>Instant, strong opening play:</strong> a built-in opening book covers 44 trusted mainlines (Ruy Lopez, Sicilian Najdorf / Dragon / Classical, French, Caro-Kann, Queen's Gambit, Slav, King's Indian, Nimzo-Indian, English, London, Italian… 308 positions). Book moves are played at once and still verified legal.</li>
+  <li><strong>Precompute on the opponent's clock:</strong> while the opponent thinks, the engine searches the most likely reply and keeps the answer ready.</li>
+  <li><strong>Coach and threat radar:</strong> every move is graded (Excellent / Best / Good / Inaccuracy / Mistake / Blunder) from the engine score, and the panel flags hanging pieces before you move.</li>
+  <li><strong>Live board overlay:</strong> coloured arrows for the best line, an evaluation bar, the principal variation in SAN and a move list, rendered over the real board.</li>
+  <li><strong>Auto-play with human timing:</strong> optional clock-aware delay with a little randomisation; or play one move on demand (<strong>Play</strong> / <strong>A</strong>).</li>
+  <li><strong>Strength presets:</strong> Fast / Strong / Max tune depth, time and threads in one click; Manual exposes movetime, depth, MultiPV, threads, hash and Skill Level / UCI_LimitStrength.</li>
+  <li><strong>Rebuilt panel:</strong> draggable, resizable, minimisable, remembers its place; a popup mirrors the live status and important toggles.</li>
+</ul>
+
+<div class="shots">
+  <figure>
+    <img src="/assets/projects/chess-ai-master/panel.svg" alt="Chess AI Master panel over a Chess.com board with evaluation bar, best-move arrows and move list">
+    <figcaption>The analysis panel over the real board.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/projects/chess-ai-master/popup.svg" alt="Chess AI Master extension popup with live status and toggles">
+    <figcaption>The popup mirrors live status and toggles.</figcaption>
+  </figure>
+</div>
+
+<h2>02 // what was fixed in v5.1.2 — live games</h2>
+<p>
+  On a real online game (not the analysis board) the panel could report
+  “Played …” while the opponent never received the move. The cause:
+  <code>board.game.move()</code> is only the local board model — it redraws your
+  own screen but never goes through Chess.com's input pipeline.
+</p>
+<ul>
+  <li><strong>Live and daily games are driven through Chess.com's own input pipeline.</strong> On any <code>/play/…</code>, <code>/game/live/…</code> or <code>/game/daily/…</code> board the extension sends real pointer events (select the piece, then the target square, with a drag fallback). The site validates the move, sends it, and the opponent sees it — exactly as if you clicked it yourself.</li>
+  <li><strong>Analysis boards keep the fast local API</strong>, so study and analysis stay instant.</li>
+  <li><strong>Flip-proof targeting:</strong> the source piece is located by its own <code>.piece.square-&lt;file&gt;&lt;rank&gt;</code> node, verified against a flipped board.</li>
+  <li><strong>No fake success:</strong> a move that only changed the local model can no longer be reported as played, and the in-flight window on live games is longer (up to ~5 s) so a move is never sent twice.</li>
+</ul>
+
+<h2>03 // install</h2>
+<ol>
+  <li>Download the repository (<strong>Code → Download ZIP</strong>) and unzip it, or grab the <a href="https://github.com/mrsayrws/chess-ai-master/releases/latest">latest release</a>.</li>
+  <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and turn <strong>Developer mode</strong> on.</li>
+  <li>Click <strong>Load unpacked</strong> and select the folder that contains <code>manifest.json</code>.</li>
+  <li>Open <code>chess.com/play</code> and start a game. The panel appears on the right; the extension icon opens the popup.</li>
+</ol>
+<p>To update later, replace the folder and click <strong>Reload</strong> on the extension card.</p>
+
+<h2>04 // shortcuts and settings</h2>
+<table class="facts">
+  <tr><th scope="row">Ctrl+Shift+X</th><td>Show / hide the panel</td></tr>
+  <tr><th scope="row">Ctrl+Shift+S</th><td>Start / stop the engine</td></tr>
+  <tr><th scope="row">Ctrl+Shift+P</th><td>Play the best move now</td></tr>
+  <tr><th scope="row">A</th><td>Play the best move now (when not typing in a field)</td></tr>
+  <tr><th scope="row">E</th><td>Open / close Settings</td></tr>
+</table>
+<p>
+  Strength is never free: a 1–2 second search is already very strong, while a
+  10+ second search is stronger but feels slow in blitz. Use <strong>Fast</strong>
+  for bullet, <strong>Max</strong> for analysis or slow games. Developer checks:
+  <code>npm run check</code> (syntax), <code>npm test</code> (perft suite),
+  <code>npm run verify</code> (both).
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/black-nights/">
+    <h3>Black Nights</h3>
+    <p>A seven-chapter cinematic platformer built from scratch in Godot 4.7 — code-drawn art, custom animation and synthesized audio.</p>
+  </a>
+  <a class="card" href="/ad-blocker/">
+    <h3>Ad Blocker</h3>
+    <p>No-root Android DNS ad and tracker blocker built on a local VpnService, with three blocklist levels and live stats.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

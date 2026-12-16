@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>token-grabber-analysis — a sanitised token-stealer sample for defensive study — Mr Sayrws</title>
+<meta name="description" content="A sanitised Discord token-grabber sample preserved strictly for defensive analysis: how it harvests tokens, uses DPAPI and AES-GCM, exfiltrates, plus IoCs and a defender checklist. Never execute on a real machine.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="token grabber analysis, Discord token stealer, malware analysis, DPAPI, AES-GCM, IoC, defender checklist, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/token-grabber-analysis/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="token-grabber-analysis — a sanitised token-stealer sample for defensive study">
+<meta property="og:description" content="A sanitised Discord token-grabber sample preserved strictly for defensive analysis: how it harvests tokens, uses DPAPI and AES-GCM, exfiltrates, plus IoCs and a defender checklist. Never execute on a real machine.">
+<meta property="og:url" content="https://mrsayrws.github.io/token-grabber-analysis/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="token-grabber-analysis — a sanitised token-stealer sample for defensive study">
+<meta name="twitter:description" content="A sanitised Discord token-grabber sample preserved strictly for defensive analysis: how it harvests tokens, uses DPAPI and AES-GCM, exfiltrates, plus IoCs and a defender checklist. Never execute on a real machine.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "token-grabber-analysis",
+  "description": "A sanitised Discord token-grabber sample preserved strictly for defensive analysis: how it harvests tokens, uses DPAPI and AES-GCM, exfiltrates, plus IoCs and a defender checklist. Never execute on a real machine.",
+  "url": "https://mrsayrws.github.io/token-grabber-analysis/",
+  "codeRepository": "https://github.com/mrsayrws/token-grabber-discorrd",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "Python",
+  "sameAs": [
+    "https://github.com/mrsayrws/token-grabber-discorrd"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Research & archived</p>
+<div class="kicker">Malware analysis sample · do not run · defensive only</div>
+<h1>A token grabber,<br><span>neutered for study.</span></h1>
+<p class="lead">A classic Discord token-grabber sample kept for defensive study. The copy is intentionally neutered — the outbound webhook is blanked and request-based token checking is removed or neutralised — so defenders can extract IoCs and understand the Windows DPAPI / AES-GCM flow without a working payload.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/token-grabber-discorrd" rel="noopener">View on GitHub</a>
+  <a class="btn" href="/blog/discord-token-grabbers.html">Read: how Discord token grabbers work</a>
+  <a class="btn" href="/stopstealer/">StopStealer — the blocker</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Purpose</th><td>Defensive analysis only — IoC extraction, DPAPI / AES-GCM decryption study</td></tr>
+  <tr><th scope="row">State</th><td>Intentionally neutered: no live webhook, no token-checking service, no build or persistence tooling, no instructions for use</td></tr>
+  <tr><th scope="row">Licence</th><td>No licence granted — all rights remain with the original malware author and the analysis notes</td></tr>
+  <tr><th scope="row">Handling</th><td>Offline disposable VM with the network cut and snapshots enabled; never on a physical machine</td></tr>
+</table>
+
+<div class="warn">
+  <strong>Known malware family — defensive analysis only.</strong> This is not
+  functional software and must <strong>never</strong> be run, distributed or
+  repurposed. Even though the outbound webhook is blanked and token checking is
+  removed, the behaviour is still malicious. Use it offline, in a disposable VM
+  with the network cut and snapshots enabled, for IoC extraction only. Never
+  “test” it against a real Discord account, and never execute <code>main.py</code>
+  on a physical machine — including the machine you use to read this.
+</div>
+
+<h2>01 // what it is</h2>
+<p><code>main.py</code> is a classic Discord token-grabber sample. Its original behaviour:</p>
+<ol>
+  <li><strong>Harvests tokens</strong> — reads Discord and browser token stores under <code>%LOCALAPPDATA%</code> / <code>%APPDATA%</code> (Discord, Discord Canary, Lightcord, Opera, Edge, Chrome, Brave, Yandex, …).</li>
+  <li><strong>Decrypts local databases</strong> — uses Windows DPAPI (<code>win32crypt.CryptUnprotectData</code>) plus AES-GCM (<code>Crypto.Cipher.AES</code>) against the Chrome cookie and token databases.</li>
+  <li><strong>Collects host metadata</strong> — HWID via <code>wmic csproduct get uuid</code>, public IP via <code>api.ipify.org</code>.</li>
+  <li><strong>Exfiltrates</strong> — POSTs the assembled payload to a remote endpoint.</li>
+</ol>
+
+<h2>02 // handling rules</h2>
+<ol>
+  <li>Never execute <code>main.py</code> on a physical machine — including the machine you use to read this.</li>
+  <li>Use a disposable VM with no bridged network, snapshots enabled and shared folders disabled. Copy the file in, collect notes, revert the snapshot.</li>
+  <li>Do not upload samples to public sandboxes without checking their sharing settings; the sample contains no live webhook, but the behaviour is still malicious.</li>
+  <li>Never “test” the payload against a real Discord account.</li>
+</ol>
+
+<h2>03 // defender checklist</h2>
+<p>If this family is suspected on a Windows host:</p>
+<ul>
+  <li>Check <code>%LOCALAPPDATA%</code> and <code>%APPDATA%</code> for unexpected <code>leveldb</code> reads by non-browser processes; look for PowerShell or cmd spawning from <code>%TEMP%</code>.</li>
+  <li>Hunt for <code>CryptUnprotectData</code> plus AES-GCM usage by unsigned binaries, and for <code>wmic csproduct get uuid</code> executed by scripts.</li>
+  <li>Review outbound POSTs to Discord webhooks or <code>api.ipify.org</code> from user directories.</li>
+  <li>Rotate Discord tokens and browser sessions <strong>before</strong> cleaning, then reset passwords from a clean device with 2FA enabled.</li>
+  <li>Keep Defender enabled and submit the sample to your AV vendor rather than running it.</li>
+</ul>
+
+<h2>04 // related reading and tooling</h2>
+<p>
+  <a href="/blog/discord-token-grabbers.html">How Discord token grabbers work — and how to stop them</a>
+  walks through the mechanism, and <a href="/stopstealer/">StopStealer (HellStorm)</a>
+  is a real-time Windows blocker built against this family.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/stopstealer/">
+    <h3>StopStealer (HellStorm)</h3>
+    <p>Real-time Windows blocker for token grabbers and infostealers: memory signatures, process guard, browser and Discord monitoring.</p>
+  </a>
+  <a class="card" href="/app2fa/">
+    <h3>App2FA</h3>
+    <p>Offline WinForms TOTP authenticator with an AES-256-GCM vault, PBKDF2 key derivation and QR import.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

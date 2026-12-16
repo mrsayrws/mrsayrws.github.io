@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>esp32-wifi-audit — ESP32 802.11 auditing firmware — Mr Sayrws</title>
+<meta name="description" content="ESP-IDF firmware that turns an ESP32 into a Wi-Fi auditing tool: access point scanning, sniffing, raw 802.11 frame parsing, and pcap and hccapx capture export from an on-device web dashboard. Authorized testing only.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="esp32-wifi-audit, ESP32, ESP-IDF, 802.11, Wi-Fi auditing, pcap, hccapx, deauth, PMKID, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/esp32-wifi-audit/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="esp32-wifi-audit — ESP32 802.11 auditing firmware">
+<meta property="og:description" content="ESP-IDF firmware that turns an ESP32 into a Wi-Fi auditing tool: access point scanning, sniffing, raw 802.11 frame parsing, and pcap and hccapx capture export from an on-device web dashboard. Authorized testing only.">
+<meta property="og:url" content="https://mrsayrws.github.io/esp32-wifi-audit/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="esp32-wifi-audit — ESP32 802.11 auditing firmware">
+<meta name="twitter:description" content="ESP-IDF firmware that turns an ESP32 into a Wi-Fi auditing tool: access point scanning, sniffing, raw 802.11 frame parsing, and pcap and hccapx capture export from an on-device web dashboard. Authorized testing only.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "esp32-wifi-audit",
+  "description": "ESP-IDF firmware that turns an ESP32 into a Wi-Fi auditing tool: access point scanning, sniffing, raw 802.11 frame parsing, and pcap and hccapx capture export from an on-device web dashboard. Authorized testing only.",
+  "url": "https://mrsayrws.github.io/esp32-wifi-audit/",
+  "codeRepository": "https://github.com/mrsayrws/esp32-wifi-audit",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "C",
+  "license": "MIT",
+  "sameAs": [
+    "https://github.com/mrsayrws/esp32-wifi-audit"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Security & forensics</p>
+<div class="kicker">ESP-IDF firmware · ESP32 classic · C · MIT · authorized testing only</div>
+<h1>802.11 auditing<br><span>on an ESP32.</span></h1>
+<p class="lead">A modular C firmware that turns an ESP32 into a Wi-Fi auditing tool: it scans access points, sniffs air traffic, parses raw 802.11 frames, and exports captures in <code>pcap</code> (Wireshark) and <code>hccapx</code> (hashcat / aircrack) formats — controlled from an on-device web dashboard.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/esp32-wifi-audit" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/esp32-wifi-audit/blob/main/doc/ATTACKS_THEORY.md" rel="noopener">Attacks theory</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Target</th><td>ESP32 classic development board</td></tr>
+  <tr><th scope="row">Framework</th><td>ESP-IDF v5.x / ESP-IDF Windows installer or WSL toolchain</td></tr>
+  <tr><th scope="row">Language</th><td>C</td></tr>
+  <tr><th scope="row">Licence</th><td>MIT (the <code>wsl_bypasser</code> helper is by Mr-Glint)</td></tr>
+  <tr><th scope="row">Build</th><td><code>idf.py set-target esp32</code> · <code>idf.py build</code> · <code>idf.py -p COMx flash monitor</code></td></tr>
+</table>
+
+<div class="warn">
+  <strong>Authorized testing only.</strong> Deauthentication, disassociation
+  and DoS frames disrupt every device on the targeted channel, including
+  neighbours' networks and emergency calls. In most jurisdictions this is illegal
+  without explicit, written permission from the network owner. Only use this
+  firmware on networks you own or have a signed engagement to test, in an
+  RF-shielded or isolated lab. The web dashboard has <strong>no
+  authentication</strong>: run the device on an isolated network or your own
+  hotspot and never expose it to the internet. Captured handshakes may contain
+  personal data — store them encrypted, delete them when the engagement ends, and
+  never publish them.
+</div>
+
+<h2>01 // features</h2>
+<ul>
+  <li><strong>AP scanning and sniffing</strong> through the <code>wifi_controller</code> component.</li>
+  <li><strong>802.11 frame parsing</strong> with a dedicated <code>frame_analyzer</code> layer.</li>
+  <li><strong>pcap export</strong> for analysis in Wireshark.</li>
+  <li><strong>hccapx export</strong> for hashcat / aircrack ingestion by the network owner for offline analysis.</li>
+  <li><strong>On-device web dashboard</strong> to drive captures and attack flows from a browser.</li>
+  <li><strong>Attack flows:</strong> deauth, handshake capture, PMKID and DoS — documented in <code>doc/ATTACKS_THEORY.md</code>.</li>
+  <li><strong>WSL toolchain helper</strong> (<code>wsl_bypasser</code>) for building under Windows + WSL.</li>
+</ul>
+
+<h2>02 // project layout</h2>
+<pre><code>esp32-wifi-audit/
+├── main/                      # Application entry + attack handlers
+│   ├── attack.c               # Attack dispatcher
+│   ├── attack_dos.c           # DoS / deauth floods
+│   ├── attack_handshake.c     # Handshake capture flow
+│   └── attack_pmkid.c         # PMKID capture flow
+├── components/
+│   ├── wifi_controller/       # AP scanner, sniffer, Wi-Fi status
+│   ├── frame_analyzer/        # Wi-Fi frame parsing &amp; inspection
+│   ├── hccapx_serializer/     # hccapx capture format writer
+│   ├── pcap_serializer/       # pcap writer for Wireshark
+│   ├── webserver/             # HTTP server + HTML dashboard
+│   └── wsl_bypasser/          # WSL toolchain helper (by MR-Glint)
+└── doc/
+    └── ATTACKS_THEORY.md      # Theory behind the implemented attacks</code></pre>
+
+<h2>03 // legal and safety notes</h2>
+<ul>
+  <li>Deauth/DoS floods, handshake capture and PMKID capture are <strong>auditing</strong> techniques for networks you are authorised to test — not a way to “check” a neighbour's Wi-Fi.</li>
+  <li>Radio interference is regulated. Transmitting on channels you do not own can violate spectrum rules even when no data is captured.</li>
+  <li>The hccapx export is provided for offline analysis by the network owner, not for cracking third-party networks.</li>
+  <li>This firmware is intended for research, education and authorised penetration testing only; the authors are not responsible for misuse.</li>
+</ul>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/linuxreaderpro/">
+    <h3>LinuxReader Pro</h3>
+    <p>Read-only Windows workbench for disk images and drives: ext/NTFS/FAT/ISO browsing, deleted-file recovery, imaging and Hikvision DVR export.</p>
+  </a>
+  <a class="card" href="/stopstealer/">
+    <h3>StopStealer (HellStorm)</h3>
+    <p>Real-time Windows blocker for token grabbers and infostealers: memory signatures, process guard, browser and Discord monitoring.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

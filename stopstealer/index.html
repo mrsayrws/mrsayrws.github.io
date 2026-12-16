@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StopStealer (HellStorm) — real-time token-grabber blocker for Windows — Mr Sayrws</title>
+<meta name="description" content="StopStealer (HellStorm) is a real-time token-grabber and infostealer blocker for Windows: memory signature scanning, behavioral and WMI guard, browser/Discord profile monitoring, and camera, screen and clipboard guards.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="StopStealer, HellStorm, token grabber blocker, infostealer, Windows security, DPAPI, WPF, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/stopstealer/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="StopStealer (HellStorm) — real-time token-grabber blocker for Windows">
+<meta property="og:description" content="StopStealer (HellStorm) is a real-time token-grabber and infostealer blocker for Windows: memory signature scanning, behavioral and WMI guard, browser/Discord profile monitoring, and camera, screen and clipboard guards.">
+<meta property="og:url" content="https://mrsayrws.github.io/stopstealer/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/projects/stopstealer/dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StopStealer (HellStorm) — real-time token-grabber blocker for Windows">
+<meta name="twitter:description" content="StopStealer (HellStorm) is a real-time token-grabber and infostealer blocker for Windows: memory signature scanning, behavioral and WMI guard, browser/Discord profile monitoring, and camera, screen and clipboard guards.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/projects/stopstealer/dashboard.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "StopStealer (HellStorm)",
+  "description": "StopStealer (HellStorm) is a real-time token-grabber and infostealer blocker for Windows: memory signature scanning, behavioral and WMI guard, browser/Discord profile monitoring, and camera, screen and clipboard guards.",
+  "url": "https://mrsayrws.github.io/stopstealer/",
+  "codeRepository": "https://github.com/mrsayrws/StopStealer",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "C#",
+  "license": "MIT",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "SecurityApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/StopStealer"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Security & forensics</p>
+<div class="kicker">Defensive security · Windows 10/11 · .NET 8 · MIT</div>
+<h1>Stop the grabber<br><span>before it phones home.</span></h1>
+<p class="lead">Real-time token-grabber and infostealer blocker for Windows. Watches browser and Discord profiles, scans running processes down to raw memory, and stops grabbers before they can exfiltrate tokens — local logs, no kernel driver, no phone home.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/StopStealer" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/StopStealer/releases" rel="noopener">Releases</a>
+  <a class="btn" href="/blog/discord-token-grabbers.html">Read: how token grabbers work</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platform</th><td>Windows 10/11, 64-bit — .NET 8 SDK to build (.NET 8 Desktop Runtime for published builds)</td></tr>
+  <tr><th scope="row">Stack</th><td>C# · .NET 8 · WPF dashboard, Windows service and core engine</td></tr>
+  <tr><th scope="row">Licence</th><td>MIT</td></tr>
+  <tr><th scope="row">Install</th><td><code>StopStealer.Installer\Install.ps1 -Build</code> from an elevated PowerShell; registers the <code>StopStealerProtection</code> service and a Startup shortcut</td></tr>
+  <tr><th scope="row">Uninstall</th><td><code>Install.ps1 -Uninstall</code></td></tr>
+</table>
+
+<figure>
+  <img src="/assets/projects/stopstealer/dashboard.png" alt="StopStealer HellStorm dashboard showing protection layers, live counters and CPU and RAM gauges">
+  <figcaption>The HellStorm dashboard: per-layer status, live counters, CPU/RAM gauges and a recent-threat feed.</figcaption>
+</figure>
+
+<h2>01 // why it exists</h2>
+<p>
+  Discord and browser token grabbers are usually tiny scripts or one-shot
+  executables that only <em>read</em> files — they never write, so classic file
+  watchers miss them. StopStealer blocks them with independent layers:
+</p>
+<table class="facts">
+  <tr><th scope="row">Memory signature scan</th><td>Token dump prefixes, webhook URLs, <code>CryptUnprotectData</code> / <code>os_crypt</code> calls and <code>users/@me</code> probes — in plain text or UTF-16, live in process memory.</td></tr>
+  <tr><th scope="row">Behavioral + WMI guard</th><td>New suspicious processes, script interpreters running from temp/downloads, HWID harvesting (<code>wmic csproduct get uuid</code>) and DPAPI use by low-trust processes.</td></tr>
+  <tr><th scope="row">Browser / Discord profile monitor</th><td>File-system events on LevelDB, Local State and cookie stores, with the accessing process attributed before any action.</td></tr>
+  <tr><th scope="row">Camera / screen / clipboard guards</th><td>Detects capture attempts by untrusted processes.</td></tr>
+</table>
+<p>
+  Every block is live: process kill and quarantine, plus an entry in the app's
+  Threat Log tab. All logs stay on the machine.
+</p>
+
+<div class="shots">
+  <figure>
+    <img src="/assets/projects/stopstealer/dashboard.png" alt="StopStealer threat overview">
+    <figcaption>Threat overview</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/projects/stopstealer/protection.png" alt="StopStealer protection layers dashboard">
+    <figcaption>Protection dashboard</figcaption>
+  </figure>
+</div>
+
+<h2>02 // features</h2>
+<ul>
+  <li>Start and stop protection from the dashboard.</li>
+  <li>Live counters: threats blocked, token grabbers, webhooks, crypto decrypt attempts, token steals prevented.</li>
+  <li>A Windows service that keeps protection running across logoff, plus a tray/WPF dashboard.</li>
+  <li>Auto-start shortcut installed into the current user's Startup folder.</li>
+  <li>Dark WPF UI with CPU/RAM gauges, recent-threat feed and per-layer status.</li>
+</ul>
+
+<h2>03 // build from source</h2>
+<pre><code>dotnet restore StopStealer.sln
+dotnet build   StopStealer.sln -c Release</code></pre>
+<pre><code># Run in an elevated PowerShell from the repository root
+powershell -ExecutionPolicy Bypass -File .\StopStealer.Installer\Install.ps1 -Build</code></pre>
+<p>
+  The installer copies binaries to <code>%LOCALAPPDATA%\StopStealer</code>,
+  registers the Windows service <code>StopStealerProtection</code>, starts it, and
+  adds a Startup shortcut for the GUI. The install directory is under the
+  elevated account's <code>%LOCALAPPDATA%</code>; on a shared machine, install
+  from the account that will run the service.
+</p>
+
+<h2>04 // scope and honest limits</h2>
+<ul>
+  <li>StopStealer is a <strong>defensive</strong> tool. Use it on machines you own or are authorised to protect.</li>
+  <li>It installs no kernel driver, phones home to no server and keeps logs local.</li>
+  <li>It is <strong>not an antivirus replacement</strong>: a determined stealer can evade user-mode hooks, so keep Windows Defender and OS updates enabled as well.</li>
+  <li>The repository also contains previously built <code>bin\</code> / <code>obj\</code> outputs — they are build artifacts, not signed releases. Rebuild locally if you want to be sure what you are running.</li>
+  <li>No code-signing certificate is shipped. Build, scan and sign the binaries yourself if you distribute them.</li>
+</ul>
+
+<h2>05 // related reading</h2>
+<p>
+  <a href="/blog/discord-token-grabbers.html">How Discord token grabbers work — and how to stop them</a>
+  explains the mechanism behind the tool, and
+  <a href="/token-grabber-analysis/">token-grabber-analysis</a> keeps a sanitised
+  sample for offline study.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/token-grabber-analysis/">
+    <h3>token-grabber-analysis</h3>
+    <p>Sanitised Discord token-stealer sample kept strictly for defensive study: DPAPI/AES-GCM flow, IoCs and a defender checklist. Never run.</p>
+  </a>
+  <a class="card" href="/app2fa/">
+    <h3>App2FA</h3>
+    <p>Offline WinForms TOTP authenticator with an AES-256-GCM vault, PBKDF2 key derivation and QR import.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

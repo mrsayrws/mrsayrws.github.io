@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDB — private ephemeral Windows sandbox workflow — Mr Sayrws</title>
+<meta name="description" content="RDB is a personal GitHub Actions workflow that spins up an ephemeral Windows runner and makes it reachable over a private Tailscale tailnet for interactive work. A private lab sandbox, not a product or template — read the security warnings.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="RDB, GitHub Actions, Windows sandbox, Tailscale, RDP, ephemeral runner, lab, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/rdb/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="RDB — private ephemeral Windows sandbox workflow">
+<meta property="og:description" content="RDB is a personal GitHub Actions workflow that spins up an ephemeral Windows runner and makes it reachable over a private Tailscale tailnet for interactive work. A private lab sandbox, not a product or template — read the security warnings.">
+<meta property="og:url" content="https://mrsayrws.github.io/rdb/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RDB — private ephemeral Windows sandbox workflow">
+<meta name="twitter:description" content="RDB is a personal GitHub Actions workflow that spins up an ephemeral Windows runner and makes it reachable over a private Tailscale tailnet for interactive work. A private lab sandbox, not a product or template — read the security warnings.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "RDB",
+  "description": "RDB is a personal GitHub Actions workflow that spins up an ephemeral Windows runner and makes it reachable over a private Tailscale tailnet for interactive work. A private lab sandbox, not a product or template — read the security warnings.",
+  "url": "https://mrsayrws.github.io/rdb/",
+  "codeRepository": "https://github.com/mrsayrws/RDB",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "sameAs": [
+    "https://github.com/mrsayrws/RDB"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Research & archived</p>
+<div class="kicker">GitHub Actions · Windows runner · Tailscale + RDP · personal lab</div>
+<h1>An ephemeral Windows lab.<br><span>On a private tailnet.</span></h1>
+<p class="lead">A repository holding a single GitHub Actions workflow (duplicated as <code>blank.yml</code> and <code>blank2.yml</code>) that spins up an ephemeral Windows runner and makes it reachable over a private Tailscale tailnet for interactive work. It is a <strong>private, personal lab sandbox</strong> — not a product and not a template.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/RDB" rel="noopener">View on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/RDB/blob/main/blank.yml" rel="noopener">blank.yml workflow</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Trigger</th><td>Manual only — <code>workflow_dispatch</code> from the repository's Actions tab</td></tr>
+  <tr><th scope="row">Runner</th><td><code>windows-2022</code>, destroyed when the job ends (350-minute timeout or manual cancel)</td></tr>
+  <tr><th scope="row">Secret</th><td><code>TAILSCALE_AUTHKEY</code> — a tailnet auth key scoped to this use, ideally ephemeral and pre-authorized</td></tr>
+  <tr><th scope="row">Access</th><td>RDP over the Tailscale tailnet (TCP 3389)</td></tr>
+  <tr><th scope="row">Licence</th><td>None — private repository, personal use only</td></tr>
+</table>
+
+<div class="warn">
+  <strong>Security warnings — read before touching it.</strong> The RDP password
+  is hard-coded in the workflow: treat the repository as a credential, never
+  reuse that password anywhere else, and rotate it by editing the workflow. NLA
+  is disabled and the firewall opens 3389 — the only thing protecting the runner
+  is the Tailscale tailnet and its ACLs; never expose it to the public internet.
+  The Startup batch file is fetched from an external GitLab URL at runtime, which
+  is a supply-chain path: whoever controls that URL controls code that runs in the
+  session. GitHub-hosted runners are intended for CI — using them as
+  general-purpose remote desktops can violate GitHub's Acceptable Use Policies
+  and may get the account or workflow restricted. Do not run crypto miners,
+  proxies or long-lived services here. Anything typed into the runner can be seen
+  by GitHub, by the network path, and by anyone with access to the repository's
+  logs and workflow secrets.
+</div>
+
+<h2>01 // what the workflow does</h2>
+<p>Triggered manually (<code>workflow_dispatch</code>), on a <code>windows-2022</code> runner:</p>
+<ol>
+  <li>Enables Remote Desktop and relaxes NLA / security-layer settings.</li>
+  <li>Opens TCP 3389 in Windows Firewall.</li>
+  <li>Creates a local user <code>RDP</code> in the Administrators and Remote Desktop Users groups, with a fixed password written in the workflow.</li>
+  <li>Installs Tailscale and joins the tailnet using the <code>TAILSCALE_AUTHKEY</code> repository secret, with a per-run hostname.</li>
+  <li>Verifies that RDP answers on the Tailscale IP.</li>
+  <li>Copies a small batch file into the new profile's Startup folder and keeps the job alive until the 350-minute timeout or manual cancellation.</li>
+</ol>
+<p>When the job ends, the runner and everything on it are destroyed.</p>
+
+<h2>02 // if you reuse it</h2>
+<ol>
+  <li>Replace the fixed password with a per-run random value stored as a secret.</li>
+  <li>Re-enable NLA; do not set <code>SecurityLayer</code> to 0.</li>
+  <li>Restrict the Tailscale ACL so only your devices can reach 3389.</li>
+  <li>Remove the external download step, or pin it to a commit or host it in the repository.</li>
+  <li>Set <code>timeout-minutes</code> to the minimum you need.</li>
+</ol>
+<p>
+  This is documented as a record of a personal workflow, including what is wrong
+  with it. It is not a recommended template.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/golem-link/">
+    <h3>GOLEM LINK</h3>
+    <p>LAN-only P2P workstation link for two machines: telemetry, task offload, storage shares, clipboard relay and self-updates between Windows and Linux.</p>
+  </a>
+  <a class="card" href="/linuxreaderpro/">
+    <h3>LinuxReader Pro</h3>
+    <p>Read-only Windows workbench for disk images and drives: ext/NTFS/FAT/ISO browsing, deleted-file recovery, imaging and Hikvision DVR export.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

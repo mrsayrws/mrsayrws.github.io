@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Blocker — no-root Android DNS ad and tracker blocker — Mr Sayrws</title>
+<meta name="description" content="Ad Blocker is a lightweight Android app that blocks ads and trackers in all apps using local DNS filtering through Android VpnService. No root, no remote VPN, three protection levels, live stats and no telemetry.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="Ad Blocker, Android ad blocker, DNS filtering, VpnService, no root, Kotlin, Jetpack Compose, OISD, StevenBlack, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/ad-blocker/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="Ad Blocker — no-root Android DNS ad and tracker blocker">
+<meta property="og:description" content="Ad Blocker is a lightweight Android app that blocks ads and trackers in all apps using local DNS filtering through Android VpnService. No root, no remote VPN, three protection levels, live stats and no telemetry.">
+<meta property="og:url" content="https://mrsayrws.github.io/ad-blocker/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/projects/ad-blocker/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ad Blocker — no-root Android DNS ad and tracker blocker">
+<meta name="twitter:description" content="Ad Blocker is a lightweight Android app that blocks ads and trackers in all apps using local DNS filtering through Android VpnService. No root, no remote VPN, three protection levels, live stats and no telemetry.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/projects/ad-blocker/home.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ad Blocker",
+  "description": "Ad Blocker is a lightweight Android app that blocks ads and trackers in all apps using local DNS filtering through Android VpnService. No root, no remote VPN, three protection levels, live stats and no telemetry.",
+  "url": "https://mrsayrws.github.io/ad-blocker/",
+  "codeRepository": "https://github.com/mrsayrws/Ad-Blocker",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "Kotlin",
+  "operatingSystem": "Android 5.0+",
+  "applicationCategory": "UtilitiesApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/Ad-Blocker"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Android, browser & games</p>
+<div class="kicker">Free · Android 5.0+ · Kotlin · no root</div>
+<h1>System-wide ad blocking.<br><span>No root, no remote VPN.</span></h1>
+<p class="lead">A lightweight Android app that blocks ads and trackers in <strong>all apps</strong> using local DNS filtering through Android's built-in <code>VpnService</code>. No root required; nothing is sent to an external VPN server.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/Ad-Blocker/releases" rel="noopener">Download APK</a>
+  <a class="btn" href="https://github.com/mrsayrws/Ad-Blocker" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="/blog/android-dns-ad-blocking.html">Read: how VpnService filtering works</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platform</th><td>Android 5.0 Lollipop (API 21) minimum · targets Android 14 (API 34) · all CPU architectures (no native code)</td></tr>
+  <tr><th scope="row">Stack</th><td>Kotlin · Jetpack Compose · Android <code>VpnService</code></td></tr>
+  <tr><th scope="row">Download</th><td>Signed release APK on <a href="https://github.com/mrsayrws/Ad-Blocker/releases">Releases</a></td></tr>
+  <tr><th scope="row">Privacy</th><td>No analytics, no accounts, no telemetry; stats stay on the device</td></tr>
+  <tr><th scope="row">Licence</th><td>No licence file for the app code — contact the author before redistributing; bundled blocklists keep their own licences</td></tr>
+</table>
+
+<figure>
+  <img src="/assets/projects/ad-blocker/home.png" alt="Ad Blocker Android app home screen with a one-tap protection button and blocked counter">
+  <figcaption>One-tap protection: a single button starts and stops blocking.</figcaption>
+</figure>
+
+<h2>01 // how it works</h2>
+<ol>
+  <li>When protection starts, the app creates a <strong>local</strong> VPN interface that captures <strong>only DNS queries</strong>. All other traffic goes straight to the internet as usual.</li>
+  <li>Each queried domain, and every parent domain (<code>ads.example.com</code> → <code>example.com</code>), is checked against the active blocklist.</li>
+  <li><strong>Blocked</strong> domains get an <code>NXDOMAIN</code> reply, so the ad never loads.</li>
+  <li><strong>Allowed</strong> domains are forwarded to a real DNS server (<code>1.1.1.1</code>, with <code>8.8.8.8</code> as fallback).</li>
+</ol>
+<p>
+  For speed, domains are stored as a sorted array of 64-bit hashes and looked up
+  with binary search. The array is cached to disk after the first start.
+</p>
+
+<div class="shots">
+  <figure>
+    <img src="/assets/projects/ad-blocker/home.png" alt="Ad Blocker home screen">
+    <figcaption>Home</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/projects/ad-blocker/stats.png" alt="Ad Blocker statistics screen showing blocked count and block rate">
+    <figcaption>Live statistics</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/projects/ad-blocker/settings.png" alt="Ad Blocker settings with Basic, Balanced and Strong protection levels">
+    <figcaption>Three protection levels</figcaption>
+  </figure>
+</div>
+
+<h2>02 // protection levels</h2>
+<table class="facts">
+  <tr><th scope="row">Basic</th><td>StevenBlack, Peter Lowe — best for older or low-memory phones.</td></tr>
+  <tr><th scope="row">Balanced (default)</th><td>OISD, StevenBlack, AdGuard DNS, Peter Lowe — everyday use.</td></tr>
+  <tr><th scope="row">Strong</th><td>All of the above plus HaGeZi Ultimate and EasyList — maximum blocking (may break a few sites).</td></tr>
+</table>
+<p>
+  OISD is downloaded on first start (the first start needs internet); all other
+  lists are bundled in the APK.
+</p>
+
+<h2>03 // privacy</h2>
+<ul>
+  <li>The app has no analytics, no accounts and no telemetry.</li>
+  <li>It does not route your traffic through a remote VPN. Only DNS queries are captured locally; all other packets pass through untouched.</li>
+  <li>Allowed DNS queries are forwarded to Cloudflare <code>1.1.1.1</code> with Google <code>8.8.8.8</code> as fallback. Those providers see the domains you resolve, exactly as they would if your phone used them directly. Change the resolver in <code>AdBlockerVpnService.kt</code> if you prefer another one.</li>
+  <li>Blocklists are bundled in the APK except OISD; block statistics stay on the device.</li>
+</ul>
+
+<h2>04 // known limitations</h2>
+<ul>
+  <li><strong>Encrypted DNS:</strong> apps or browsers using DNS-over-HTTPS, or a phone with <em>Private DNS</em> enabled, can bypass the blocker. Turn off Private DNS under <em>Settings → Network → Private DNS</em> for best results.</li>
+  <li><strong>Same-domain ads:</strong> ads served from the same domain as the content (for example, some YouTube ads) cannot be blocked at the DNS level.</li>
+  <li><strong>One VPN at a time:</strong> Android allows only one active VPN, so this app cannot run together with another VPN app.</li>
+  <li><strong>Testing:</strong> tested on one physical device. Android 5–7 support has been built for but not tested on real devices.</li>
+</ul>
+
+<h2>05 // build from source</h2>
+<pre><code># Requires JDK 17 and Android SDK platform 34 + build-tools 34.0.0
+./gradlew assembleDebug      # debug APK
+./gradlew assembleRelease    # release APK</code></pre>
+<p>
+  Output is written to <code>app/build/outputs/apk/&lt;buildType&gt;/</code>.
+  The app is built on Android's <code>VpnService</code>; the background article
+  <a href="/blog/android-dns-ad-blocking.html">DNS ad blocking on Android without root</a>
+  explains the filtering and its four failure cases.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/app2fa/">
+    <h3>App2FA</h3>
+    <p>Offline WinForms TOTP authenticator with an AES-256-GCM vault, PBKDF2 key derivation and QR import.</p>
+  </a>
+  <a class="card" href="/chess-ai-master/">
+    <h3>Chess AI Master</h3>
+    <p>Browser extension that runs Stockfish 19 NNUE locally for Chess.com analysis, with legal-move proof, opening book and coach.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

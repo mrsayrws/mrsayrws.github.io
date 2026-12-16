@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rustyfiles fork — Welpeper Live behind the transparent desktop cover — Mr Sayrws</title>
+<meta name="description" content="A fork of the rustyfiles file manager and shell that recognises Welpeper Live as a live wallpaper app, so the live video stays visible behind desktop icons instead of being hidden by an opaque cover.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="rustyfiles, Welpeper Live, live wallpaper, WorkerW, transparent desktop cover, Rust, Windows, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/rustyfiles/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="rustyfiles fork — Welpeper Live behind the transparent desktop cover">
+<meta property="og:description" content="A fork of the rustyfiles file manager and shell that recognises Welpeper Live as a live wallpaper app, so the live video stays visible behind desktop icons instead of being hidden by an opaque cover.">
+<meta property="og:url" content="https://mrsayrws.github.io/rustyfiles/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/projects/rustyfiles/welpeper-live-desktop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="rustyfiles fork — Welpeper Live behind the transparent desktop cover">
+<meta name="twitter:description" content="A fork of the rustyfiles file manager and shell that recognises Welpeper Live as a live wallpaper app, so the live video stays visible behind desktop icons instead of being hidden by an opaque cover.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/projects/rustyfiles/welpeper-live-desktop.jpg">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "rustyfiles — Welpeper Live fork",
+  "description": "A fork of the rustyfiles file manager and shell that recognises Welpeper Live as a live wallpaper app, so the live video stays visible behind desktop icons instead of being hidden by an opaque cover.",
+  "url": "https://mrsayrws.github.io/rustyfiles/",
+  "codeRepository": "https://github.com/mrsayrws/rustyfiles",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "Rust",
+  "license": "MIT",
+  "sameAs": [
+    "https://github.com/mrsayrws/rustyfiles"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Windows desktop & developer tools</p>
+<div class="kicker">Fork · Rust · Windows + macOS · MIT</div>
+<h1>A desktop cover that<br><span>sees Welpeper Live.</span></h1>
+<p class="lead">A fork of the rustyfiles file manager and shell. The transparent desktop cover now recognises Welpeper Live as a live wallpaper program, so the live video stays visible behind desktop icons instead of being hidden by an opaque cover.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/rustyfiles" rel="noopener">Fork on GitHub</a>
+  <a class="btn" href="/blog/live-wallpaper-workerw-rustyfiles.html">Read the write-up</a>
+  <a class="btn" href="https://github.com/gelenmedya/rustyfiles/pull/3349" rel="noopener">Upstream PR #3349</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Upstream</th><td><a href="https://github.com/gelenmedya/rustyfiles">gelenmedya/rustyfiles</a> — MIT</td></tr>
+  <tr><th scope="row">Fork</th><td><a href="https://github.com/mrsayrws/rustyfiles">mrsayrws/rustyfiles</a></td></tr>
+  <tr><th scope="row">Stack</th><td>Rust</td></tr>
+  <tr><th scope="row">Upstream PR</th><td><a href="https://github.com/gelenmedya/rustyfiles/pull/3349">#3349</a> — one commit, one file: <code>crates/rf-win/src/desktop/wallhost.rs</code> (+7 / −3)</td></tr>
+  <tr><th scope="row">Upstream issue</th><td><a href="https://github.com/gelenmedya/rustyfiles/issues/3348">#3348</a></td></tr>
+  <tr><th scope="row">Fork docs</th><td><a href="https://github.com/mrsayrws/rustyfiles/blob/main/FORK.md">FORK.md</a></td></tr>
+</table>
+
+<figure>
+  <img src="/assets/projects/rustyfiles/welpeper-live-desktop.jpg" alt="rustyfiles transparent desktop cover with desktop icons over a Welpeper Live video wallpaper">
+  <figcaption>rustyfiles' transparent desktop cover over Welpeper Live: desktop icons and the dock stay usable while the video plays behind them.</figcaption>
+</figure>
+
+<h2>01 // what was wrong</h2>
+<p>
+  <code>wallpaper_app_of()</code> in <code>crates/rf-win/src/desktop/wallhost.rs</code>
+  only recognised Wallpaper Engine (<code>wallpaper32.exe</code>,
+  <code>wallpaper64.exe</code>) and Lively (<code>lively*.exe</code>). Welpeper
+  Live attaches its video window to the same desktop <code>WorkerW</code>, but
+  its process is <code>WelpeperLive.exe</code>, so <code>wallpaper_app_running()</code>
+  never saw a live wallpaper program: with the default settings the desktop cover
+  stayed opaque over the video, and the one-time automatic “Live wallpaper apps”
+  turn-on never fired for it.
+</p>
+
+<h2>02 // the fix</h2>
+<p>
+  The fork adds one branch to <code>wallpaper_app_of()</code>: any
+  <code>welpeper*.exe</code> (compared without case, like the Lively check)
+  returns <code>Some("Welpeper Live")</code>. The function and module doc
+  comments name Welpeper Live too, and the existing
+  <code>the_live_wallpaper_programs_are_known_by_their_files</code> test asserts
+  <code>WelpeperLive.exe</code> and <code>welpeper-live.EXE</code>.
+</p>
+<p>
+  Nothing else changes in the upstream change: the <code>WorkerW</code> rectangle
+  detection and per-monitor transparency are already generic, and the setting's
+  description text is left alone for translations. The fork keeps its own extras
+  outside the upstream PR: <code>FORK.md</code>, the screenshot, a fork banner in
+  the README, and <code>docs/fork/install-fork.ps1</code> — an install script
+  that backs up <code>current\</code> and <code>settings.toml</code>, overwrites
+  the binaries and launcher, writes <code>sq.version</code> from
+  <code>Cargo.toml</code>, updates the elevated helper and sets
+  <code>auto_update = false</code> plus the live wallpaper keys.
+</p>
+
+<h2>03 // how it was tried</h2>
+<ul>
+  <li>Built the release binaries on <strong>Windows 10 Pro 22H2, build 19045</strong> (classic sibling <code>WorkerW</code> layout) from upstream <code>main</code> at <code>719640d</code> with this change, and installed them over an existing Velopack install with <code>auto_update = false</code>.</li>
+  <li>With Welpeper Live attached to <code>WorkerW</code> and “Live wallpaper apps” on, the window z-order from bottom to top was: <code>Progman</code> → Welpeper Live wallpaper <code>WorkerW</code> (video) → Explorer icon <code>WorkerW</code> (<code>SHELLDLL_DefView</code> / <code>FolderView</code>) → rustyfiles transparent cover → application windows.</li>
+  <li>Two screenshots taken a second apart showed different video frames through the transparent cover, so the video was playing behind the desktop icons, not a still image.</li>
+  <li><code>cargo test --release --locked -p rf-win the_live_wallpaper_programs_are_known_by_their_files</code>: passed.</li>
+</ul>
+
+<h2>04 // what was not tried</h2>
+<ul>
+  <li>Windows 11 24H2 or later (the child-<code>WorkerW</code> layout) and multi-monitor setups.</li>
+  <li>rustyfiles as the shell: Welpeper was tested beside Explorer only.</li>
+  <li>The automatic turn-on end to end from <code>desktop_live_wallpaper = false</code>; that path is covered only by the unit test and the shared <code>ensure_app_watch</code> code that already works for Wallpaper Engine and Lively.</li>
+  <li>An ARM64 build locally (the change is plain string matching).</li>
+</ul>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/win10-taskbar/">
+    <h3>Windows 10 Glass Centered Taskbar</h3>
+    <p>Stable Windows 10 mod: 100% transparent glass taskbar plus centered app icons, without the StartIsBack centering crash loop.</p>
+  </a>
+  <a class="card" href="/Browser-Hell/">
+    <h3>Browser-Hell</h3>
+    <p>Lightweight Windows desktop browser in Rust + Tao/Wry + WebView2 with tabs, history, bookmarks, downloads and a dark shell.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheraton Temp VC — join-to-create temporary voice rooms for Discord — Mr Sayrws</title>
+<meta name="description" content="Sheraton Temp VC is a Discord bot that turns one voice channel into on-demand temporary rooms: join to create, a control panel for the room owner, automatic cleanup, trust and block lists and SQLite persistence.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="Sheraton Temp VC, Discord bot, temporary voice channels, join to create, discord.py, SQLite, Python, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/sheraton-temp-vc/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="Sheraton Temp VC — join-to-create temporary voice rooms for Discord">
+<meta property="og:description" content="Sheraton Temp VC is a Discord bot that turns one voice channel into on-demand temporary rooms: join to create, a control panel for the room owner, automatic cleanup, trust and block lists and SQLite persistence.">
+<meta property="og:url" content="https://mrsayrws.github.io/sheraton-temp-vc/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sheraton Temp VC — join-to-create temporary voice rooms for Discord">
+<meta name="twitter:description" content="Sheraton Temp VC is a Discord bot that turns one voice channel into on-demand temporary rooms: join to create, a control panel for the room owner, automatic cleanup, trust and block lists and SQLite persistence.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Sheraton Temp VC",
+  "description": "Sheraton Temp VC is a Discord bot that turns one voice channel into on-demand temporary rooms: join to create, a control panel for the room owner, automatic cleanup, trust and block lists and SQLite persistence.",
+  "url": "https://mrsayrws.github.io/sheraton-temp-vc/",
+  "codeRepository": "https://github.com/mrsayrws/Bot-discord-call-temp",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "Python",
+  "sameAs": [
+    "https://github.com/mrsayrws/Bot-discord-call-temp"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Network & automation</p>
+<div class="kicker">Discord bot · Python 3.11+ · discord.py · SQLite</div>
+<h1>Join to create.<br><span>Leave and it's gone.</span></h1>
+<p class="lead">A Discord bot that turns one voice channel into on-demand temporary rooms. A member joins the “create” channel, the bot gives them a private room with a control panel, and the room disappears when the last person leaves.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/Bot-discord-call-temp" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/Bot-discord-call-temp/blob/main/docs/CODE_REVIEW.md" rel="noopener">Code review & known issues</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Requirements</th><td>Python 3.11+ · <code>discord.py&gt;=2.3.0</code> · a Discord application with a bot user</td></tr>
+  <tr><th scope="row">Intents</th><td>Server Members and Message Content enabled in the Developer Portal</td></tr>
+  <tr><th scope="row">Storage</th><td>SQLite — ownership, trust and block state survive restarts (<code>cogs/db.py</code>)</td></tr>
+  <tr><th scope="row">Permissions</th><td>View Channels, Send Messages / Embed Links / Attach Files, Read Message History, Manage Channels, Manage Permissions, Move Members — Administrator is <strong>not</strong> required</td></tr>
+  <tr><th scope="row">Licence</th><td>No licence file in the repository — contact the author before redistributing</td></tr>
+</table>
+
+<h2>01 // what it does</h2>
+<ul>
+  <li><strong>Join-to-create</strong> — joining the configured voice channel creates a temp room and moves the member in.</li>
+  <li><strong>Control panel</strong> — the room owner gets buttons: rename, user limit, lock / unlock, show / hide, invite, trust / untrust, kick, block / unblock, transfer ownership, claim ownership, delete.</li>
+  <li><strong>Automatic cleanup</strong> — an empty room is deleted; an owner who leaves hands the room to the next member or deletes it.</li>
+  <li><strong>Block list and trusted users</strong> — blocked members are moved out and kept out; trusted users get limited management rights.</li>
+  <li><strong>SQLite storage</strong> — ownership, trust and block state survive restarts.</li>
+  <li><strong>Logging</strong> — room lifecycle events go to a log channel.</li>
+</ul>
+
+<h2>02 // setup</h2>
+<ol>
+  <li>Create the channels the bot needs in your server: one voice channel members join to create a room, one text channel where the control panel message is posted, and optionally one text channel for logs.</li>
+  <li>Copy the IDs (Developer Mode → right-click → <strong>Copy Channel ID</strong>) into <code>config.py</code>: <code>TOKEN</code>, <code>GUILD_ID</code>, <code>VOICE_CHANNEL_ID</code> and <code>CONTROL_MSG_DELETE_AFTER</code>.</li>
+  <li>Install and run:</li>
+</ol>
+<pre><code>python -m pip install -r requirements.txt
+python mine.py</code></pre>
+<p>
+  On first start the bot syncs its slash commands and re-registers the
+  persistent control-panel view after reconnects. The code checks which
+  permissions it actually holds before granting room-level overwrites, so it
+  does not fail with <code>403 Missing Permissions</code> when a permission is
+  missing higher up.
+</p>
+
+<h2>03 // security notes</h2>
+<ul>
+  <li><strong>Never commit a real bot token.</strong> <code>config.py</code> contains a placeholder only; prefer an environment variable or a local untracked <code>config.local.py</code>. If a token was ever pushed, reset it in the Developer Portal.</li>
+  <li><code>LOG_CHANNEL_ID</code> and the assets folder are currently hard-coded in <code>cogs/panel.py</code> — update them for your server or move them into <code>config.py</code>.</li>
+  <li>Trusted users receive <code>manage_channels</code> / <code>manage_permissions</code> inside the room. Only trust people you would let manage that room.</li>
+  <li>State lives in a local SQLite file; back up the database if the server configuration matters to you.</li>
+</ul>
+
+<h2>04 // known issues</h2>
+<p>
+  The code review in
+  <a href="https://github.com/mrsayrws/Bot-discord-call-temp/blob/main/docs/CODE_REVIEW.md">docs/CODE_REVIEW.md</a>
+  lists the outstanding items: ownership permission cleanup, persisted visibility
+  state, username edits on every start, hard-coded log channel, and member
+  selects truncated at 25 entries.
+</p>
+
+<h2>05 // project layout</h2>
+<pre><code>mine.py                 # entry point: intents, cog loading, command sync
+config.py               # token + channel IDs (placeholder values)
+cogs/
+  temp_channel.py       # join-to-create, owner leave, cleanup
+  panel.py              # control panel view, buttons, modals, logging
+  db.py                 # SQLite schema and helpers
+  emojis.py             # custom emoji names
+assets/                 # panel images and banner</code></pre>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/discord-scripts/">
+    <h3>discord-scripts</h3>
+    <p>Small Python utilities for the Discord API v10: guild owner lookup and a minimal webhook tester. Research and testing only.</p>
+  </a>
+  <a class="card" href="/golem-link/">
+    <h3>GOLEM LINK</h3>
+    <p>LAN-only P2P workstation link for two machines: telemetry, task offload, storage shares, clipboard relay and self-updates between Windows and Linux.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

@@ -103,6 +103,8 @@
   .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; }
   .links a { color: var(--dim); }
   .note { color: var(--muted); font-size: 13px; }
+  .cat { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 26px 0 12px; }
+  .tags { color: var(--dim); font-size: 12px; margin-top: 10px; letter-spacing: .03em; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
 </style>
 </head>
@@ -123,7 +125,8 @@
     <a class="btn primary" href="https://www.youtube.com/@mrsayrws">
       <span class="dot" aria-hidden="true"></span> Watch on YouTube — @mrsayrws
     </a>
-    <a class="btn" href="https://github.com/mrsayrws">GitHub projects</a>
+    <a class="btn" href="/projects/">Projects</a>
+    <a class="btn" href="https://github.com/mrsayrws">GitHub</a>
     <a class="btn" href="/blog/">Writing</a>
   </div>
 </header>
@@ -166,48 +169,125 @@
 </section>
 
 <section id="projects">
-  <h2>03 // selected repositories</h2>
+  <h2>03 // projects</h2>
+  <p class="lead">
+    Nineteen open repositories, organised by what they do. Each one has its own
+    page with screenshots, install steps and the limits I actually hit — the full
+    index lives at <a href="/projects/">/projects/</a>.
+  </p>
+  <h3 class="cat">Windows desktop & developer tools</h3>
   <div class="grid">
-    <a class="card" href="/buildforge/">
-      <h3>BuildForge</h3>
-      <p>Windows build console that detects the project type by itself, builds it, and explains every compiler error with file, line, why and fix.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/GOLEM-TABLET">
-      <h3>GOLEM-TABLET</h3>
-      <p>Windows toolkit for Android tablet diagnostics: USB/ADB/fastboot/AT inspection, firmware validation, driver checks. Never flashes.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/StopStealer">
-      <h3>StopStealer</h3>
-      <p>Real-time Windows blocker for token grabbers and infostealers: memory signatures, process guard, browser and Discord monitoring.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/Ad-Blocker">
-      <h3>Ad-Blocker</h3>
-      <p>No-root Android DNS ad and tracker blocker built on a local VpnService, with three blocklist levels and live stats.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/App2FA">
-      <h3>App2FA</h3>
-      <p>Offline WinForms TOTP authenticator with an AES-256-GCM vault and QR import.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/BlackNights_Release">
-      <h3>Black Nights</h3>
-      <p>A seven-chapter cinematic platformer built from scratch in Godot 4.7 — code-drawn art, synthesized audio, no ready-made assets.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/esp32-wifi-audit">
-      <h3>esp32-wifi-audit</h3>
-      <p>ESP32 802.11 auditing firmware: scanning, frame analysis, pcap/hccapx capture export. Authorized testing only.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/chess-ai-master">
-      <h3>Chess AI Master</h3>
-      <p>Browser extension that runs Stockfish locally for Chess.com analysis. Analysis and unrated play only — not for rated games.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/Spicetify-Fix-UserMode">
-      <h3>Spicetify Fix</h3>
-      <p>Runs the official Spicetify installer in a non-elevated context on locked-down Windows images.</p>
-    </a>
-    <a class="card" href="https://github.com/mrsayrws/rustyfiles">
-      <h3>rustyfiles — Welpeper Live fork</h3>
-      <p>A fork of the rustyfiles Windows file manager and shell that teaches its transparent desktop cover to recognise Welpeper Live live wallpapers.</p>
-    </a>
+  <a class="card" href="/buildforge/">
+    <h3>BuildForge</h3>
+    <p>Windows build console that detects the project type, builds it, and explains every compiler error with file, line, why and fix.</p>
+    <div class="tags">Python · Windows 10/11 · v1.1.0</div>
+  </a>
+  <a class="card" href="/golem-tablet/">
+    <h3>GOLEM TABLET</h3>
+    <p>Windows toolkit for Android tablet diagnostics: USB/ADB/fastboot/AT inspection, firmware validation and driver checks. Never flashes.</p>
+    <div class="tags">C# · .NET 8 · Windows x64 · v1.0.0</div>
+  </a>
+  <a class="card" href="/Browser-Hell/">
+    <h3>Browser-Hell</h3>
+    <p>Lightweight Windows desktop browser in Rust + Tao/Wry + WebView2 with tabs, history, bookmarks, downloads and a dark shell.</p>
+    <div class="tags">Rust · WebView2 · Windows · v1.0.0</div>
+  </a>
+  <a class="card" href="/win10-taskbar/">
+    <h3>Windows 10 Glass Centered Taskbar</h3>
+    <p>Stable Windows 10 mod: 100% transparent glass taskbar plus centered app icons, without the StartIsBack centering crash loop.</p>
+    <div class="tags">C# · PowerShell · Windows 10 · MIT</div>
+  </a>
+  <a class="card" href="/spicetify-fix/">
+    <h3>Spicetify Fix — User Mode</h3>
+    <p>Tiny launcher that runs the official Spicetify installer in a non-elevated context on locked-down Windows images.</p>
+    <div class="tags">C# WinForms · Windows 10/11 · .NET Framework 4</div>
+  </a>
+  <a class="card" href="/rustyfiles/">
+    <h3>rustyfiles — Welpeper Live fork</h3>
+    <p>Fork of the rustyfiles file manager and shell that teaches its transparent desktop cover to recognise Welpeper Live live wallpapers.</p>
+    <div class="tags">Rust · Windows · macOS · Upstream PR #3349</div>
+  </a>
+  </div>
+  <h3 class="cat">Security & forensics</h3>
+  <div class="grid">
+  <a class="card" href="/stopstealer/">
+    <h3>StopStealer (HellStorm)</h3>
+    <p>Real-time Windows blocker for token grabbers and infostealers: memory signatures, process guard, browser and Discord monitoring.</p>
+    <div class="tags">C# · .NET 8 · Windows 10/11 · MIT</div>
+  </a>
+  <a class="card" href="/app2fa/">
+    <h3>App2FA</h3>
+    <p>Offline WinForms TOTP authenticator with an AES-256-GCM vault, PBKDF2 key derivation and QR import.</p>
+    <div class="tags">C# · .NET 8 · Windows 10/11 · TOTP</div>
+  </a>
+  <a class="card" href="/linuxreaderpro/">
+    <h3>LinuxReader Pro</h3>
+    <p>Read-only Windows workbench for disk images and drives: ext/NTFS/FAT/ISO browsing, deleted-file recovery, imaging and Hikvision DVR export.</p>
+    <div class="tags">C# · .NET 8 · Windows · v1.0.0</div>
+  </a>
+  <a class="card" href="/esp32-wifi-audit/">
+    <h3>esp32-wifi-audit</h3>
+    <p>ESP32 802.11 auditing firmware: scanning, frame analysis and pcap/hccapx capture export from an on-device dashboard.</p>
+    <div class="tags">C · ESP-IDF · ESP32 · MIT</div>
+  </a>
+  </div>
+  <h3 class="cat">Network & automation</h3>
+  <div class="grid">
+  <a class="card" href="/golem-link/">
+    <h3>GOLEM LINK</h3>
+    <p>LAN-only P2P workstation link for two machines: telemetry, task offload, storage shares, clipboard relay and self-updates between Windows and Linux.</p>
+    <div class="tags">Python · React · Windows + Debian 13 · v1.8.1</div>
+  </a>
+  <a class="card" href="/discord-scripts/">
+    <h3>discord-scripts</h3>
+    <p>Small Python utilities for the Discord API v10: guild owner lookup and a minimal webhook tester. Research and testing only.</p>
+    <div class="tags">Python · Discord API v10 · GPL-3.0</div>
+  </a>
+  <a class="card" href="/sheraton-temp-vc/">
+    <h3>Sheraton Temp VC</h3>
+    <p>Discord bot that turns one voice channel into on-demand temporary rooms with a control panel and SQLite-backed state.</p>
+    <div class="tags">Python · discord.py · SQLite · Bot</div>
+  </a>
+  </div>
+  <h3 class="cat">Android, browser & games</h3>
+  <div class="grid">
+  <a class="card" href="/ad-blocker/">
+    <h3>Ad Blocker</h3>
+    <p>No-root Android DNS ad and tracker blocker built on a local VpnService, with three blocklist levels and live stats.</p>
+    <div class="tags">Kotlin · Compose · Android 5.0+ · APK</div>
+  </a>
+  <a class="card" href="/chess-ai-master/">
+    <h3>Chess AI Master</h3>
+    <p>Browser extension that runs Stockfish 19 NNUE locally for Chess.com analysis, with legal-move proof, opening book and coach.</p>
+    <div class="tags">JavaScript · MV3 · Chrome / Edge · v5.1.2</div>
+  </a>
+  <a class="card" href="/black-nights/">
+    <h3>Black Nights</h3>
+    <p>A seven-chapter cinematic platformer built from scratch in Godot 4.7 — code-drawn art, custom animation and synthesized audio.</p>
+    <div class="tags">Godot 4.7 · GDScript · Windows x64 · v1.0</div>
+  </a>
+  </div>
+  <h3 class="cat">Research & archived</h3>
+  <div class="grid">
+  <a class="card" href="/rdb/">
+    <h3>RDB</h3>
+    <p>Private Windows sandbox workflow: an ephemeral GitHub Actions runner reachable over a private Tailscale tailnet for interactive lab work.</p>
+    <div class="tags">GitHub Actions · Tailscale · RDP · Personal lab</div>
+  </a>
+  <a class="card" href="/token-grabber-analysis/">
+    <h3>token-grabber-analysis</h3>
+    <p>Sanitised Discord token-stealer sample kept strictly for defensive study: DPAPI/AES-GCM flow, IoCs and a defender checklist. Never run.</p>
+    <div class="tags">Python · Malware analysis · Defensive only</div>
+  </a>
+  <a class="card" href="/osint-harvester/">
+    <h3>osint-harvester</h3>
+    <p>Archived Playwright research prototype, kept only as a record of what not to do. Not maintained — do not run.</p>
+    <div class="tags">Python · Playwright · Archived · Do not run</div>
+  </a>
+  </div>
+  <div class="cta" style="margin-top:22px">
+    <a class="btn primary" href="/projects/">All 19 projects</a>
+    <a class="btn" href="https://github.com/mrsayrws">GitHub profile</a>
   </div>
 </section>
 

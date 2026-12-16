@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLEM LINK — two machines on your LAN become one workstation — Mr Sayrws</title>
+<meta name="description" content="GOLEM LINK is a self-hosted, LAN-only control plane for two computers: live telemetry, task scheduling with host guard, storage shares, clipboard relay, remote ops and verified self-updates between Windows 10 and Debian 13. No cloud, no accounts, no telemetry.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="GOLEM LINK, LAN cluster, P2P, task offload, clipboard relay, file transfer, self-hosted, FastAPI, React, Windows, Debian, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/golem-link/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="GOLEM LINK — two machines on your LAN become one workstation">
+<meta property="og:description" content="GOLEM LINK is a self-hosted, LAN-only control plane for two computers: live telemetry, task scheduling with host guard, storage shares, clipboard relay, remote ops and verified self-updates between Windows 10 and Debian 13. No cloud, no accounts, no telemetry.">
+<meta property="og:url" content="https://mrsayrws.github.io/golem-link/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/projects/golem-link/dashboard-overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GOLEM LINK — two machines on your LAN become one workstation">
+<meta name="twitter:description" content="GOLEM LINK is a self-hosted, LAN-only control plane for two computers: live telemetry, task scheduling with host guard, storage shares, clipboard relay, remote ops and verified self-updates between Windows 10 and Debian 13. No cloud, no accounts, no telemetry.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/projects/golem-link/dashboard-overview.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GOLEM LINK",
+  "description": "GOLEM LINK is a self-hosted, LAN-only control plane for two computers: live telemetry, task scheduling with host guard, storage shares, clipboard relay, remote ops and verified self-updates between Windows 10 and Debian 13. No cloud, no accounts, no telemetry.",
+  "url": "https://mrsayrws.github.io/golem-link/",
+  "codeRepository": "https://github.com/mrsayrws/GOLEM-LINK",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "Python, TypeScript",
+  "softwareVersion": "1.8.1",
+  "operatingSystem": "Windows 10, Debian 13",
+  "applicationCategory": "UtilitiesApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/GOLEM-LINK"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Network & automation</p>
+<div class="kicker">Free · Windows 10 + Debian 13 · v1.8.1 · 103 tests passed</div>
+<h1>Two machines.<br><span>One workstation.</span></h1>
+<p class="lead">A self-hosted control plane for two computers on the same local network. A Debian 13 laptop and a Windows 10 desktop each run an independent agent — no master node, no cloud, no accounts, no telemetry. One dark dashboard shows both machines side by side, moves work to whichever is less busy, shares files and relays copied text between them. Everything travels over your own LAN, pinned to each node's certificate.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/GOLEM-LINK/releases/latest" rel="noopener">Download Windows installer</a>
+  <a class="btn" href="https://github.com/mrsayrws/GOLEM-LINK/releases/latest/download/GOLEM-LINK-Debian13.run" rel="noopener">Download Debian 13 installer</a>
+  <a class="btn" href="https://github.com/mrsayrws/GOLEM-LINK" rel="noopener">Source on GitHub</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platforms</th><td>Windows 10 desktop + Debian 13 laptop (independent agents, no master)</td></tr>
+  <tr><th scope="row">Stack</th><td>Python 3.11+ (FastAPI / uvicorn, SQLite) · React + TypeScript + Tailwind dashboard</td></tr>
+  <tr><th scope="row">Version</th><td>1.8.1 — installer recovery after a failed self-update</td></tr>
+  <tr><th scope="row">Installers</th><td>Windows setup EXE (WinSW service) · self-contained Debian 13 <code>.run</code> (carries its own CPython)</td></tr>
+  <tr><th scope="row">Ports</th><td>8080 TCP dashboard/REST/WS · 8443 TCP peer API (pinned TLS) · 45873 UDP discovery beacon · 5353 UDP mDNS — all LAN only</td></tr>
+  <tr><th scope="row">Tests</th><td>103 pytest tests, including a real two-node loopback cluster</td></tr>
+</table>
+
+<figure>
+  <img src="/assets/projects/golem-link/dashboard-overview.png" alt="GOLEM LINK dark dashboard showing both nodes online side by side with CPU, RAM, disk and network telemetry">
+  <figcaption>One dark dashboard for both machines: telemetry updates every two seconds, with aggregates labelled as aggregates.</figcaption>
+</figure>
+
+<h2>01 // what it actually does</h2>
+<table class="facts">
+  <tr><th scope="row">Telemetry</th><td>Real CPU/RAM/disk/network samples every two seconds from each node, with GPU temperature when the platform exposes one. Aggregates are labelled as aggregates — nothing is presented as shared memory.</td></tr>
+  <tr><th scope="row">Scheduling</th><td>Submit a task with <em>Auto</em> and it runs on the least-loaded healthy machine. Balanced / local-first / remote-first policies, priorities with queue aging, timeouts, bounded retries, health checks, result sync and full task history.</td></tr>
+  <tr><th scope="row">Host guard</th><td><em>Keep this machine light</em> offloads new work when CPU ≥ 55% or RAM ≥ 70% (editable). A sustained overload moves a running task at most twice, and the agent never touches processes it did not start.</td></tr>
+  <tr><th scope="row">Tasks</th><td>Built-in plugins: <code>file_hash</code>, <code>compress</code>, <code>image_resize</code>, <code>text_stats</code>, <code>disk_benchmark</code>, plus optional user Python — off by default and enabled per node. Heavy results (&gt; 512 KB) travel over HTTPS instead of the WebSocket; &gt; 4 MB is marked <code>truncated</code>, never silently cut.</td></tr>
+  <tr><th scope="row">Storage</th><td>Opt-in shares — never a whole drive by default — with read-only and delete controls, chunked resumable transfers, SHA-256 verification, progress and cancel.</td></tr>
+  <tr><th scope="row">Text relay</th><td>Send copied text to a paired machine and have it land on that desktop's clipboard. <em>Send to all</em> reaches every online device at once. Only text moves, capped at 256 KB, with an inbox and per-item errors.</td></tr>
+  <tr><th scope="row">Input sharing</th><td>Generates Deskflow / Input Leap configuration for left/right screens and clipboard, and reports whether the tool is installed or running.</td></tr>
+  <tr><th scope="row">Remote ops</th><td>Per-peer Remote panel: version, service state, uptime, resources, task counts, 300 lines of that node's log, restart and rollback. No shell, no arbitrary commands.</td></tr>
+  <tr><th scope="row">Updates</th><td>Check, download, verify (SHA-256 + size), stage, install, roll back and fleet-rollout from the dashboard or CLI. Windows installs unattended; Linux stages and shows one <code>sudo</code> command, or applies automatically through an opt-in root helper.</td></tr>
+</table>
+
+<h2>02 // architecture and pairing</h2>
+<p>
+  Each agent is a FastAPI/uvicorn service with SQLite state, a React dashboard
+  and a plugin worker. Nodes find each other by mDNS or UDP beacon (manual
+  <code>IP:port</code> always works), exchange Ed25519 identities, derive a key
+  with X25519 ECDH and compare a six-digit code on both screens. Pairing is then
+  pinned: the peer certificate is stored, and every request is HMAC-authenticated
+  over certificate-pinned TLS. There is no cloud relay and no third-party service
+  in the path.
+</p>
+<ul>
+  <li><strong>Dashboard:</strong> scrypt password hashes, HMAC session cookies + CSRF token, admin/viewer roles, rate-limited login, audit log, LAN-only request guard.</li>
+  <li><strong>Permissions:</strong> tasks, storage, update serving and remote maintenance are separate per-device grants, enforced on the granting node and revocable at any time.</li>
+  <li><strong>Linux:</strong> the service runs unprivileged with <code>NoNewPrivileges</code>; remote updates are opt-in (<code>--allow-remote-updates</code>) through a root-owned oneshot unit that only accepts artifacts inside the agent's staged directory and re-verifies SHA-256 and size.</li>
+  <li><strong>Windows:</strong> the service runs as <code>LocalSystem</code> so it can read approved shares; share approval and per-peer grants bound that access.</li>
+</ul>
+
+<div class="shots">
+  <figure>
+    <img src="/assets/projects/golem-link/dashboard-overview.png" alt="GOLEM LINK dashboard: both nodes online">
+    <figcaption>Both nodes online, side by side.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/projects/golem-link/dashboard-devices.png" alt="GOLEM LINK devices and pairing page">
+    <figcaption>Devices, pairing and per-peer grants.</figcaption>
+  </figure>
+</div>
+
+<h2>03 // install</h2>
+<p><strong>Windows 10:</strong> the setup EXE extracts the agent, registers the <code>golem-link</code> service with WinSW, opens four <code>profile=private remoteip=localsubnet</code> firewall rules, starts the service, prints and saves the generated admin password, and pairs with the other machine it finds on the LAN. Optional flags: <code>/Password=</code>, <code>/Name=</code>, <code>/Pair=</code>, <code>/Approve=</code>, <code>/NoPair</code>, <code>/Update</code>, <code>/Uninstall</code>, <code>/Purge</code>.</p>
+<p><strong>Debian 13:</strong></p>
+<pre><code>curl -LO https://github.com/mrsayrws/GOLEM-LINK/releases/latest/download/GOLEM-LINK-Debian13.run
+chmod +x GOLEM-LINK-Debian13.run
+sudo ./GOLEM-LINK-Debian13.run</code></pre>
+<p>
+  The installer carries its own CPython, so the target needs no Python, pip, apt
+  or network. It installs to <code>/opt/golem-link</code>, creates the
+  <code>golem-link</code> system user, opens ufw when present, enables
+  <code>golem-link.service</code> and prints the six-digit pairing code. Inspect
+  first with <code>--check</code>.
+</p>
+<p><strong>Manual pairing CLI:</strong></p>
+<pre><code>golem-link link discover                  # unpaired machines seen on the LAN
+golem-link link init --peer 192.168.1.20  # send a request
+golem-link link approve --code 123456     # approve on the other machine
+golem-link link auto                      # discover + pair when possible</code></pre>
+<p><strong>From source:</strong></p>
+<pre><code>python3 -m venv .venv
+. .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+cd apps/dashboard &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; cd ../..
+golem-link run --data-dir ./dev-data</code></pre>
+<p>Open <code>http://localhost:8080</code> and create the admin password — there is no default — then follow the eight-step wizard.</p>
+
+<h2>04 // honest limits</h2>
+<ul>
+  <li>GOLEM LINK does <strong>not</strong> merge RAM or CPU into one pool and does <strong>not</strong> migrate running OS processes. It schedules its own tasks only.</li>
+  <li>Input sharing wraps Deskflow / Input Leap; on Wayland it depends on the compositor (X11 is the reliable choice).</li>
+  <li>The installers are unsigned unless you supply a code-signing certificate, and the project has not had a third-party security audit.</li>
+  <li>Automatic install is Windows-only by design; Linux always keeps an operator in the loop unless the opt-in helper is installed.</li>
+  <li>Updates are full installers, not binary deltas.</li>
+</ul>
+<p>
+  Full threat model and test report:
+  <a href="https://github.com/mrsayrws/GOLEM-LINK/blob/main/docs/SECURITY.md">docs/SECURITY.md</a> ·
+  <a href="https://github.com/mrsayrws/GOLEM-LINK/blob/main/docs/TEST_REPORT.md">docs/TEST_REPORT.md</a>.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/rdb/">
+    <h3>RDB</h3>
+    <p>Private Windows sandbox workflow: an ephemeral GitHub Actions runner reachable over a private Tailscale tailnet for interactive lab work.</p>
+  </a>
+  <a class="card" href="/golem-tablet/">
+    <h3>GOLEM TABLET</h3>
+    <p>Windows toolkit for Android tablet diagnostics: USB/ADB/fastboot/AT inspection, firmware validation and driver checks. Never flashes.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

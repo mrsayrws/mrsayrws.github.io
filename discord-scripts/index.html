@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>discord-scripts — small Discord API v10 utilities for your own guild — Mr Sayrws</title>
+<meta name="description" content="Small, self-contained Python utilities for the Discord API v10: resolve a guild owner and fetch the public profile, and a minimal webhook tester. For guilds you own or administer; research only.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="discord-scripts, Discord API, guild owner lookup, webhook tester, Python, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/discord-scripts/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="discord-scripts — small Discord API v10 utilities for your own guild">
+<meta property="og:description" content="Small, self-contained Python utilities for the Discord API v10: resolve a guild owner and fetch the public profile, and a minimal webhook tester. For guilds you own or administer; research only.">
+<meta property="og:url" content="https://mrsayrws.github.io/discord-scripts/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="discord-scripts — small Discord API v10 utilities for your own guild">
+<meta name="twitter:description" content="Small, self-contained Python utilities for the Discord API v10: resolve a guild owner and fetch the public profile, and a minimal webhook tester. For guilds you own or administer; research only.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "discord-scripts",
+  "description": "Small, self-contained Python utilities for the Discord API v10: resolve a guild owner and fetch the public profile, and a minimal webhook tester. For guilds you own or administer; research only.",
+  "url": "https://mrsayrws.github.io/discord-scripts/",
+  "codeRepository": "https://github.com/mrsayrws/Resolves-a-guild-s-owner-via-a-self-token",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "Python",
+  "license": "GPL-3.0",
+  "sameAs": [
+    "https://github.com/mrsayrws/Resolves-a-guild-s-owner-via-a-self-token"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Network & automation</p>
+<div class="kicker">Python · Discord API v10 · GPL-3.0 · research only</div>
+<h1>Small Discord API<br><span>utilities.</span></h1>
+<p class="lead">Self-contained Python scripts for working with the Discord API: resolve a guild's owner and fetch the owner's public profile, and a minimal webhook tester.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/Resolves-a-guild-s-owner-via-a-self-token" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/Resolves-a-guild-s-owner-via-a-self-token/blob/main/LICENSE" rel="noopener">GPL-3.0 licence</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Language</th><td>Python 3.8+</td></tr>
+  <tr><th scope="row">Dependencies</th><td><code>requests</code> for <code>discord_server_tools.py</code>; standard-library <code>urllib</code> for <code>webhook_test.py</code></td></tr>
+  <tr><th scope="row">API</th><td>Public Discord API v10 (<code>https://discord.com/api/v10</code>) — endpoints can change without notice</td></tr>
+  <tr><th scope="row">Licence</th><td>GNU General Public License v3.0</td></tr>
+</table>
+
+<div class="warn">
+  <strong>Before you run anything.</strong> Self-tokens violate the Discord
+  Terms of Service and can get the account terminated. Use a bot token that
+  belongs to you with the minimum scopes, or the official OAuth2 flow. Only query
+  guilds you own or administer — enumerating someone else's guild with a user
+  token is unauthorized access in many jurisdictions. Never commit tokens: keep
+  real values in environment variables or an untracked local file. Discord
+  rate-limits per route and per bucket; the scripts send a single request each,
+  with no retry loop.
+</div>
+
+<h2>01 // scripts</h2>
+<table class="facts">
+  <tr><th scope="row"><code>discord_server_tools.py</code></th><td>Resolves a guild's owner and fetches the owner's public profile (username, avatar, join date). Put a token in the <code>TOKEN</code> placeholder and set your target <code>guild_id</code> inside the script.</td></tr>
+  <tr><th scope="row"><code>webhook_test.py</code></th><td>Minimal webhook tester — posts a JSON message and prints the HTTP status. Set the <code>WEBHOOK</code> constant at the top of the file to your webhook URL first.</td></tr>
+</table>
+
+<h2>02 // usage</h2>
+<pre><code>python webhook_test.py
+python discord_server_tools.py</code></pre>
+
+<h2>03 // disclaimer</h2>
+<p>
+  These scripts are provided for educational and research purposes only — use
+  them at your own risk and within the rules of what you are testing. For a
+  well-behaved Discord bot built the proper way, see
+  <a href="/sheraton-temp-vc/">Sheraton Temp VC</a>.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/sheraton-temp-vc/">
+    <h3>Sheraton Temp VC</h3>
+    <p>Discord bot that turns one voice channel into on-demand temporary rooms with a control panel and SQLite-backed state.</p>
+  </a>
+  <a class="card" href="/golem-link/">
+    <h3>GOLEM LINK</h3>
+    <p>LAN-only P2P workstation link for two machines: telemetry, task offload, storage shares, clipboard relay and self-updates between Windows and Linux.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinuxReader Pro — read-only disk image, recovery and DVR forensics workbench — Mr Sayrws</title>
+<meta name="description" content="LinuxReader Pro is an independent, local-only Windows app for inspecting disk images and drives read-only: NTFS, Ext2/3/4, FAT and ISO browsing, deleted-file recovery, SHA-256 imaging and Hikvision DVR recording export.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="LinuxReader Pro, disk image, ext4, NTFS, file recovery, Hikvision DVR, forensics, read-only mount, Dokan, Windows, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/linuxreaderpro/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="LinuxReader Pro — read-only disk image, recovery and DVR forensics workbench">
+<meta property="og:description" content="LinuxReader Pro is an independent, local-only Windows app for inspecting disk images and drives read-only: NTFS, Ext2/3/4, FAT and ISO browsing, deleted-file recovery, SHA-256 imaging and Hikvision DVR recording export.">
+<meta property="og:url" content="https://mrsayrws.github.io/linuxreaderpro/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LinuxReader Pro — read-only disk image, recovery and DVR forensics workbench">
+<meta name="twitter:description" content="LinuxReader Pro is an independent, local-only Windows app for inspecting disk images and drives read-only: NTFS, Ext2/3/4, FAT and ISO browsing, deleted-file recovery, SHA-256 imaging and Hikvision DVR recording export.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LinuxReader Pro",
+  "description": "LinuxReader Pro is an independent, local-only Windows app for inspecting disk images and drives read-only: NTFS, Ext2/3/4, FAT and ISO browsing, deleted-file recovery, SHA-256 imaging and Hikvision DVR recording export.",
+  "url": "https://mrsayrws.github.io/linuxreaderpro/",
+  "codeRepository": "https://github.com/mrsayrws/LinuxReaderPro",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "C#",
+  "softwareVersion": "1.0.0",
+  "operatingSystem": "Windows",
+  "applicationCategory": "UtilitiesApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/LinuxReaderPro"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Security & forensics</p>
+<div class="kicker">Free · Windows · .NET 8 · read-only by design · v1.0.0</div>
+<h1>Read disks without<br><span>touching them.</span></h1>
+<p class="lead">An independent, local-only Windows app for inspecting disk images and physical drives without writing to the source. It browses NTFS, Ext2/3/4, FAT and ISO filesystems, recovers deleted files, previews documents and media, images drives with SHA-256 verification, and exports Hikvision DVR recordings.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/LinuxReaderPro/releases" rel="noopener">Download v1.0.0</a>
+  <a class="btn" href="https://github.com/mrsayrws/LinuxReaderPro" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/mrsayrws/LinuxReaderPro/blob/main/docs/ARABIC-GUIDE.md" rel="noopener">الدليل العربي</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platform</th><td>Windows with .NET 8</td></tr>
+  <tr><th scope="row">Stack</th><td>C# · .NET 8 · DiscUtils · WebView2 · Dokan</td></tr>
+  <tr><th scope="row">Version</th><td>1.0.0</td></tr>
+  <tr><th scope="row">Read-only guarantee</th><td>Source disks and images are opened read-only; extracted files are written only to folders you choose</td></tr>
+  <tr><th scope="row">Extras</th><td>WebView2 Runtime for PDF preview · Dokan driver 2.3.1.1000+ for true read-only mount · FFmpeg bundled for Hikvision MP4 export · VLC for MPEG-PS playback</td></tr>
+  <tr><th scope="row">Licence</th><td>See <a href="https://github.com/mrsayrws/LinuxReaderPro/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a> (Hikvision parsing is based on GPL-3.0 hikextractor)</td></tr>
+</table>
+
+<h2>01 // what it does</h2>
+<ul>
+  <li><strong>Read-only browsing</strong> of NTFS, Ext2/3/4, FAT12/16/32 and ISO filesystems through DiscUtils, with raw/DD, VHD, VMDK and ISO image support — plus physical drive access on Windows.</li>
+  <li><strong>File preview</strong> for text, hex, images, PDF (WebView2), media, archives, and text extracted from Office Open XML / ODF documents.</li>
+  <li><strong>Save, transfer and search</strong> — save individual files, transfer an entire filesystem to a destination folder, and search by filename or file content.</li>
+  <li><strong>Deleted-file recovery</strong> — NTFS MFT records, Ext deleted inodes, FAT deleted directory entries, signature carving and Hikvision orphan blocks.</li>
+  <li><strong>Thumbnail gallery</strong> for image files on an opened filesystem.</li>
+  <li><strong>Read-only mount</strong> through Dokan when the driver is installed. <code>subst</code> is kept as a fallback and labelled as a writable copy.</li>
+  <li><strong>Physical drive imaging</strong> with progress, cancellation and SHA-256 verification.</li>
+</ul>
+
+<h2>02 // Hikvision DVR workbench</h2>
+<p>
+  LinuxReader Pro parses the <code>HIKVISION@HANGZHOU</code> index (including
+  1 GiB data blocks), filters recordings by date or whole month and camera or
+  channel, optionally includes deleted/orphan blocks, and exports one folder per
+  camera with date-bearing filenames. The DVR window has a quick export row:
+  enter a camera (<code>1</code>, <code>All</code> or <code>*</code>), year and
+  month, choose a destination folder, and export that whole month.
+</p>
+<p>
+  Raw MPEG-PS <code>.ps</code> export works without extra tools and plays in
+  VLC; MP4 muxing uses FFmpeg when available. You can open a Hikvision disk
+  directly as <code>\\.\PhysicalDriveN</code> from the DVR window even when
+  Windows shows it as unallocated or unknown. The parser scans the first 64 MiB
+  for the master signature, supports layouts behind a partition table or vendor
+  header, follows layout-relative or absolute offsets, and falls back to the
+  mirror <code>HIKBTREE</code> when the primary index is damaged. Raw device
+  reads are sector-aligned and read-only; raw device access requires running as
+  administrator.
+</p>
+
+<h2>03 // build, verify and package</h2>
+<pre><code>.\deploy\Verify.ps1
+.\deploy\Publish-Portable.ps1
+.\deploy\Install.ps1</code></pre>
+<p>
+  <code>Verify.ps1</code> runs the Debug build, Release build and self-tests
+  sequentially. The self-test suite creates synthetic disk images in a temporary
+  directory and verifies NTFS/FAT/Ext deletion recovery, a carving matrix, the
+  full synthetic Hikvision index/filter/quick-month/export/fallback/cancellation
+  path, malformed-index rejection, shifted-layout and mirror-index handling, the
+  read-only raw-device stream, Dokan read-only callbacks, <code>ExportAll</code>,
+  physical-imaging hashing and preview behaviour. The real Dokan mount test is
+  opt-in (<code>LINUXREADERPRO_TEST_DOKAN=1</code>).
+</p>
+
+<h2>04 // known limits</h2>
+<ul>
+  <li>Btrfs, XFS, ReiserFS, HFS+, APFS, ZFS, LVM and software RAID are not implemented.</li>
+  <li>Deleted-file recovery is best effort: overwritten data cannot be recovered, and carved files may be incomplete. Verify exported files before relying on them.</li>
+  <li>Hikvision parsing supports the two known master-sector layouts (A and B), layout-relative or absolute offsets, a mirror-index fallback and a signature scan for disks whose layout starts behind a partition table. Unusual firmware variants may still need adjustments.</li>
+  <li>Most Hikvision cameras record H.265, which Windows may not play without a codec — VLC is used for playback when installed.</li>
+  <li>Real physical-drive behaviour was verified read-only against a 931 GiB Hikvision disk with 1 GiB blocks; the self-test suite itself uses synthetic images only.</li>
+</ul>
+
+<h2>05 // independence</h2>
+<p>
+  LinuxReader Pro is not affiliated with, derived from, or a replacement binary
+  for DiskInternals LinuxReader. An Arabic user guide ships at
+  <a href="https://github.com/mrsayrws/LinuxReaderPro/blob/main/docs/ARABIC-GUIDE.md">docs/ARABIC-GUIDE.md</a>.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/golem-tablet/">
+    <h3>GOLEM TABLET</h3>
+    <p>Windows toolkit for Android tablet diagnostics: USB/ADB/fastboot/AT inspection, firmware validation and driver checks. Never flashes.</p>
+  </a>
+  <a class="card" href="/rdb/">
+    <h3>RDB</h3>
+    <p>Private Windows sandbox workflow: an ephemeral GitHub Actions runner reachable over a private Tailscale tailnet for interactive lab work.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>osint-harvester — archived research prototype (do not run) — Mr Sayrws</title>
+<meta name="description" content="osint-harvester is an archived Playwright research prototype kept only as a record of what not to do: it used undocumented endpoints instead of an official API. Not maintained, not supported, and must not be run.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="osint-harvester, archived, Playwright, OSINT, research prototype, do not run, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/osint-harvester/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="osint-harvester — archived research prototype (do not run)">
+<meta property="og:description" content="osint-harvester is an archived Playwright research prototype kept only as a record of what not to do: it used undocumented endpoints instead of an official API. Not maintained, not supported, and must not be run.">
+<meta property="og:url" content="https://mrsayrws.github.io/osint-harvester/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="osint-harvester — archived research prototype (do not run)">
+<meta name="twitter:description" content="osint-harvester is an archived Playwright research prototype kept only as a record of what not to do: it used undocumented endpoints instead of an official API. Not maintained, not supported, and must not be run.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "osint-harvester",
+  "description": "osint-harvester is an archived Playwright research prototype kept only as a record of what not to do: it used undocumented endpoints instead of an official API. Not maintained, not supported, and must not be run.",
+  "url": "https://mrsayrws.github.io/osint-harvester/",
+  "codeRepository": "https://github.com/mrsayrws/osint-harvester",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "Python",
+  "sameAs": [
+    "https://github.com/mrsayrws/osint-harvester"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Research & archived</p>
+<div class="kicker">Archived · do not run · not maintained</div>
+<h1>Archived.<br><span>Kept as a record.</span></h1>
+<p class="lead">An archived Playwright experiment for collecting publicly reachable web data, kept only as a record of what not to do. It is not maintained, not supported, and must not be run against any third-party service.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/osint-harvester" rel="noopener">View on GitHub</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Status</th><td>Archived — no fixes, no updates, no pull requests</td></tr>
+  <tr><th scope="row">Approach (rejected)</th><td>Talked to an intelligence platform through undocumented endpoints instead of its official API, without an API key or authorization</td></tr>
+  <tr><th scope="row">Data warning</th><td><code>output/</code> contains personal data from past runs — do not redistribute or reuse</td></tr>
+  <tr><th scope="row">Licence</th><td>No licence granted — all rights reserved</td></tr>
+</table>
+
+<div class="warn">
+  <strong>Archived — do not run.</strong> The prototype talked to an intelligence
+  platform through <strong>undocumented endpoints instead of its official
+  API</strong>, without an API key or authorization. That is a terms-of-service
+  violation and, depending on where you live and what is collected, may also
+  violate computer-misuse and data-protection law. The approach is intentionally
+  not documented here. Use the platform's official API with your own key, or a
+  public dataset, instead. If you need a general Playwright scraping example, use
+  a site that permits automated access and respect its <code>robots.txt</code>,
+  rate limits and terms.
+</div>
+
+<h2>01 // data in this repository</h2>
+<p>
+  <code>output/</code> contains files produced by past runs that include
+  <strong>personal data</strong> (names, addresses, phone numbers, account
+  identifiers). Those files:
+</p>
+<ul>
+  <li>must not be redistributed;</li>
+  <li>should be deleted from the working tree <strong>and from the Git history</strong> — a normal commit does not remove them from history;</li>
+  <li>must never be committed again — add <code>output/</code> to <code>.gitignore</code>.</li>
+</ul>
+<p>If any of that data belongs to a third party, delete it and notify the affected party where required by law.</p>
+
+<h2>02 // repository contents</h2>
+<pre><code>scripts/
+  scraper.py    # archived entry point (not runnable without private config)
+  console.js    # browser-side collector
+output/         # past run output containing personal data — do not reuse</code></pre>
+
+<h2>03 // status</h2>
+<p>
+  No fixes, no updates, no pull requests. The correct action for this repository
+  is to archive it, purge <code>output/</code>, and start over with an official
+  API if the research is still needed.
+</p>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/token-grabber-analysis/">
+    <h3>token-grabber-analysis</h3>
+    <p>Sanitised Discord token-stealer sample kept strictly for defensive study: DPAPI/AES-GCM flow, IoCs and a defender checklist. Never run.</p>
+  </a>
+  <a class="card" href="/rdb/">
+    <h3>RDB</h3>
+    <p>Private Windows sandbox workflow: an ephemeral GitHub Actions runner reachable over a private Tailscale tailnet for interactive lab work.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

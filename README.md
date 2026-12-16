@@ -1,7 +1,7 @@
 # mrsayrws.github.io
 
-Source of the personal site at <https://mrsayrws.github.io/> — profile, technical
-writing and contact links for Mr Sayrws (mrsayrws).
+Source of the personal site at <https://mrsayrws.github.io/> — profile, project
+pages, technical writing and contact links for Mr Sayrws (mrsayrws).
 
 Static HTML and CSS only: no trackers, no cookies, no external JavaScript.
 
@@ -9,7 +9,27 @@ Static HTML and CSS only: no trackers, no cookies, no external JavaScript.
 
 | Path | Content |
 |---|---|
-| `/` | Profile, selected repositories, writing highlights, contact |
+| `/` | Profile, all 19 projects grouped by category, writing highlights, contact |
+| `/projects/` | Project index: every repository, organised in five categories |
+| `/buildforge/` | BuildForge — universal Windows build console |
+| `/golem-link/` | GOLEM LINK — LAN-only workstation link |
+| `/golem-tablet/` | GOLEM TABLET — Android tablet diagnostics for Windows |
+| `/stopstealer/` | StopStealer (HellStorm) — real-time token-grabber blocker |
+| `/ad-blocker/` | Ad Blocker — no-root Android DNS blocker |
+| `/app2fa/` | App2FA — offline TOTP authenticator with an encrypted vault |
+| `/linuxreaderpro/` | LinuxReader Pro — read-only disk, recovery and DVR workbench |
+| `/chess-ai-master/` | Chess AI Master — Stockfish 19 NNUE browser extension |
+| `/esp32-wifi-audit/` | esp32-wifi-audit — ESP32 802.11 auditing firmware |
+| `/black-nights/` | Black Nights — seven-chapter Godot 4.7 platformer |
+| `/Browser-Hell/` | Browser-Hell — lightweight Rust + WebView2 desktop browser |
+| `/win10-taskbar/` | Windows 10 Glass Centered Taskbar |
+| `/spicetify-fix/` | Spicetify Fix — run the installer non-elevated |
+| `/discord-scripts/` | discord-scripts — small Discord API v10 utilities |
+| `/sheraton-temp-vc/` | Sheraton Temp VC — join-to-create Discord rooms |
+| `/rdb/` | RDB — private ephemeral Windows sandbox workflow |
+| `/rustyfiles/` | rustyfiles fork — Welpeper Live behind the transparent desktop cover |
+| `/token-grabber-analysis/` | Sanitised token-stealer sample for defensive study |
+| `/osint-harvester/` | Archived OSINT research prototype (do not run) |
 | `/blog/` | Technical writing index |
 | `/blog/live-wallpaper-workerw-rustyfiles.html` | WorkerW, live wallpapers and the rustyfiles fork |
 | `/blog/discord-token-grabbers.html` | How token grabbers work and how to stop them |
@@ -25,10 +45,13 @@ Static HTML and CSS only: no trackers, no cookies, no external JavaScript.
 
 `assets/` holds the shared stylesheet (`site.css`), the SVG favicon
 (`favicon.svg`), the social card (`og.png`), the YouTube channel banner and a
-thumbnail template. `site.css` is the only stylesheet.
+thumbnail template. `assets/buildforge/` and `assets/projects/<slug>/` hold the
+screenshots used on project pages. `site.css` is the only stylesheet.
 
 ## Editing
 
 There is no build step and no dependency. Open `index.html` in a browser to
 preview. Keep absolute paths (`/assets/...`) so the site works from the domain
-root.
+root. When adding a project: create `<slug>/index.html`, add a card to
+`/projects/` and the home page, add the URL to `sitemap.xml`, and update the
+table above.

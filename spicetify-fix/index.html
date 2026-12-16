@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spicetify Fix — User Mode — Mr Sayrws</title>
+<meta name="description" content="Spicetify Fix is a small WinForms launcher that runs the official Spicetify installer in a non-elevated context on modified Windows images where every shell starts as Administrator.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<meta name="keywords" content="Spicetify installer, non-elevated, runas trustlevel, Windows, Spotify, Mr-Glint, Mr Sayrws, mrsayrws">
+<link rel="canonical" href="https://mrsayrws.github.io/spicetify-fix/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://github.com/mrsayrws">
+<link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr Sayrws">
+<meta property="og:title" content="Spicetify Fix — User Mode">
+<meta property="og:description" content="Spicetify Fix is a small WinForms launcher that runs the official Spicetify installer in a non-elevated context on modified Windows images where every shell starts as Administrator.">
+<meta property="og:url" content="https://mrsayrws.github.io/spicetify-fix/">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spicetify Fix — User Mode">
+<meta name="twitter:description" content="Spicetify Fix is a small WinForms launcher that runs the official Spicetify installer in a non-elevated context on modified Windows images where every shell starts as Administrator.">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Spicetify Fix — User Mode",
+  "description": "Spicetify Fix is a small WinForms launcher that runs the official Spicetify installer in a non-elevated context on modified Windows images where every shell starts as Administrator.",
+  "url": "https://mrsayrws.github.io/spicetify-fix/",
+  "codeRepository": "https://github.com/mrsayrws/Spicetify-Fix-UserMode",
+  "author": {
+    "@type": "Person",
+    "name": "Mr Sayrws",
+    "url": "https://mrsayrws.github.io/"
+  },
+  "programmingLanguage": "C#",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "UtilitiesApplication",
+  "sameAs": [
+    "https://github.com/mrsayrws/Spicetify-Fix-UserMode"
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/projects/" aria-current="page">Projects</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<p class="crumbs"><a href="/projects/">← All projects</a> · Windows desktop & developer tools</p>
+<div class="kicker">Free · Windows 10/11 · .NET Framework 4.x</div>
+<h1>Spicetify installer.<br><span>Without the elevation.</span></h1>
+<p class="lead">If you use a modified Windows image where every shell runs elevated and Spicetify's installer refuses to run because of it, this tiny WinForms launcher starts the official installer in a non-elevated context.</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/mrsayrws/Spicetify-Fix-UserMode/releases" rel="noopener">Download from Releases</a>
+  <a class="btn" href="https://github.com/mrsayrws/Spicetify-Fix-UserMode" rel="noopener">Source on GitHub</a>
+  <a class="btn" href="https://github.com/spicetify/cli" rel="noopener">Spicetify CLI</a>
+</div>
+
+<table class="facts">
+  <tr><th scope="row">Platform</th><td>Windows 10 / 11 with .NET Framework 4.x (preinstalled), Spotify and internet access for the official installer</td></tr>
+  <tr><th scope="row">Stack</th><td>C# WinForms — the whole app is <code>src/SpicetifyFix.cs</code></td></tr>
+  <tr><th scope="row">Download</th><td><a href="https://github.com/mrsayrws/Spicetify-Fix-UserMode/releases">Releases</a></td></tr>
+  <tr><th scope="row">Licence</th><td>No licence file in the repository — contact the author before redistributing</td></tr>
+</table>
+
+<h2>01 // the problem</h2>
+<p>
+  Some modified Windows builds launch terminals as <code>Administrator</code> all
+  the time. Spicetify's installer expects a normal user context and exits when it
+  detects elevation:
+</p>
+<pre><code>iwr -useb https://raw.githubusercontent.com/spicetify/cli/main/install.ps1 | iex</code></pre>
+
+<h2>02 // what this does</h2>
+<p><code>SpicetifyFix</code> is a small WinForms launcher with one button:</p>
+<ul>
+  <li>If the current process <strong>is elevated</strong>, it starts PowerShell through <code>runas /trustlevel:0x20000</code> (a restricted “basic user” token) and runs the official Spicetify installer there.</li>
+  <li>If it is <strong>not elevated</strong>, it starts PowerShell directly.</li>
+  <li>The window stays open (<code>-NoExit</code>) so you can read the result.</li>
+</ul>
+<p>
+  It does not download, modify or bundle Spicetify itself, and it does not loop
+  or relaunch itself. On first use it creates <code>run_spicetify.ps1</code> next
+  to the EXE containing the official installer command.
+</p>
+
+<h2>03 // use</h2>
+<ol>
+  <li>Put <code>SpicetifyFix.exe</code> in any writable folder.</li>
+  <li>Double-click it and press <strong>Install Spicetify</strong>.</li>
+  <li>A PowerShell window opens and runs the official installer. Keep it open until it finishes.</li>
+</ol>
+
+<h2>04 // manual alternative</h2>
+<p>
+  You do not need this tool. Open a normal (non-elevated) PowerShell and run the
+  installer command above. If your shell always starts elevated,
+  <code>runas /trustlevel:0x20000 powershell</code> gives you a restricted token
+  for the same account. Note that this is <strong>not</strong> a separate user
+  account or a security boundary — it is the same profile with a filtered token.
+</p>
+
+<h2>05 // build</h2>
+<pre><code>&amp; "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" `
+  /target:winexe /out:SpicetifyFix.exe `
+  /reference:System.Windows.Forms.dll /reference:System.Drawing.dll `
+  src\SpicetifyFix.cs</code></pre>
+
+<h2>06 // notes and limits</h2>
+<ul>
+  <li>The app automates one command; it does not patch Spotify or install themes or the marketplace by itself.</li>
+  <li>Do not run the installer as a different administrator account if Spotify is installed per-user — Spicetify installs into the current profile.</li>
+  <li>The official installer prints its own prompts and errors; read them.</li>
+  <li>Credits: DEV <strong>Mr-Glint</strong>. Spicetify is a separate open-source project.</li>
+</ul>
+
+<h2>Related projects</h2>
+<div class="grid">
+  <a class="card" href="/win10-taskbar/">
+    <h3>Windows 10 Glass Centered Taskbar</h3>
+    <p>Stable Windows 10 mod: 100% transparent glass taskbar plus centered app icons, without the StartIsBack centering crash loop.</p>
+  </a>
+  <a class="card" href="/Browser-Hell/">
+    <h3>Browser-Hell</h3>
+    <p>Lightweight Windows desktop browser in Rust + Tao/Wry + WebView2 with tabs, history, bookmarks, downloads and a dark shell.</p>
+  </a>
+</div>
+<p class="crumbs" style="margin-top:32px"><a href="/projects/">← Back to all projects</a></p>
+
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/press.html">Press</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>
