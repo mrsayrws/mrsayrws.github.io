@@ -5,6 +5,13 @@
   <description>Reverse engineering, malware analysis and defensive tooling.</description>
   <language>en</language>
   <item>
+    <title>Who owns the desktop? WorkerW, live wallpapers and the rustyfiles fork</title>
+    <link>https://mrsayrws.github.io/blog/live-wallpaper-workerw-rustyfiles.html</link>
+    <guid>https://mrsayrws.github.io/blog/live-wallpaper-workerw-rustyfiles.html</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0200</pubDate>
+    <description>Live wallpaper apps draw into a WorkerW window behind your icons. How the Windows desktop hierarchy fits together, and how a fork of rustyfiles learned to see Welpeper Live.</description>
+  </item>
+  <item>
     <title>How Discord token grabbers work — and how to stop them</title>
     <link>https://mrsayrws.github.io/blog/discord-token-grabbers.html</link>
     <guid>https://mrsayrws.github.io/blog/discord-token-grabbers.html</guid>

@@ -10,10 +10,14 @@
 <link rel="canonical" href="https://mrsayrws.github.io/">
 <link rel="me" href="https://github.com/mrsayrws">
 <link rel="me" href="https://www.youtube.com/@mrsayrws">
+<meta name="theme-color" content="#060a08">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="itfuh0F8UmH4nGL3xuDsDwhrb2msO8mCsPyggxAlcc0">
 <meta property="profile:username" content="mrsayrws">
 <meta property="og:type" content="profile">
+<meta property="og:site_name" content="Mr Sayrws">
 <meta property="og:title" content="Mr Sayrws — Reverse Engineer &amp; YouTuber">
 <meta property="og:description" content="Reverse engineering, malware analysis, exploit development and CTF — on GitHub and on YouTube at Mr Sayrws.">
 <meta property="og:url" content="https://mrsayrws.github.io/">
@@ -103,6 +107,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 
 <header>
@@ -123,7 +128,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section id="about">
   <h2>01 // whoami</h2>
@@ -199,6 +204,10 @@
       <h3>Spicetify Fix</h3>
       <p>Runs the official Spicetify installer in a non-elevated context on locked-down Windows images.</p>
     </a>
+    <a class="card" href="https://github.com/mrsayrws/rustyfiles">
+      <h3>rustyfiles — Welpeper Live fork</h3>
+      <p>A fork of the rustyfiles Windows file manager and shell that teaches its transparent desktop cover to recognise Welpeper Live live wallpapers.</p>
+    </a>
   </div>
 </section>
 
@@ -206,13 +215,17 @@
 <section id="writing">
   <h2>04 // writing</h2>
   <div class="grid">
+    <a class="card" href="/blog/live-wallpaper-workerw-rustyfiles.html">
+      <h3>Who owns the desktop? WorkerW, live wallpapers and the rustyfiles fork</h3>
+      <p>Live wallpaper apps draw into a WorkerW window behind your icons. How the Windows desktop hierarchy fits together, and how a fork of rustyfiles learned to see Welpeper Live.</p>
+    </a>
     <a class="card" href="/blog/discord-token-grabbers.html">
       <h3>How Discord token grabbers work — and how to stop them</h3>
-      <p>A token is a bearer credential: whoever holds it is you. This is how grabbers find it, why file-only antivirus misses them, and the checks that actual</p>
+      <p>A token is a bearer credential: whoever holds it is you. This is how grabbers find it, why file-only antivirus misses them, and the checks that actually help.</p>
     </a>
     <a class="card" href="/blog/adb-fastboot-windows-guide.html">
       <h3>ADB and fastboot on Windows: a practical diagnostic guide</h3>
-      <p>Set up platform-tools, authorise the device, read the right properties and tell ADB, fastboot, download mode, EDL and preloader apart — without flashi</p>
+      <p>Set up platform-tools, authorise the device, read the right properties and tell ADB, fastboot, download mode, EDL and preloader apart — without flashing anything.</p>
     </a>
     <a class="card" href="/blog/android-dns-ad-blocking.html">
       <h3>DNS ad blocking on Android without root: how VpnService filters work</h3>
@@ -244,18 +257,17 @@
 </main>
 
 <footer>
-  <div>© <span id="year">2026</span> Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
+  <div>© 2026 Mr Sayrws · built in Egypt · no trackers, no cookies, no analytics.</div>
   <div class="links">
     <a href="https://github.com/mrsayrws">GitHub</a>
     <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
     <a href="/blog/">Writing</a>
-    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
     <a href="/press.html">Press</a>
     <a href="mailto:golem-hack@agentmail.to">Email</a>
   </div>
 </footer>
 
 </div>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

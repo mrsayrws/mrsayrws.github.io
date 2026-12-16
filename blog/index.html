@@ -6,6 +6,8 @@
 <title>Writing — Mr Sayrws</title>
 <meta name="description" content="Technical notes on reverse engineering, malware analysis, Windows internals and defensive tooling by Mr Sayrws.">
 <meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mrsayrws.github.io/blog/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Writing — Mr Sayrws">
@@ -19,7 +21,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Mr Sayrws — Writing","url":"https://mrsayrws.github.io/blog/","author":{"@type":"Person","name":"Mr Sayrws"}}</script>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <nav class="top">
   <a class="brand" href="/">Mr Sayrws</a>
   <a href="/">Home</a>
@@ -28,13 +30,17 @@
   <a href="https://github.com/mrsayrws">GitHub</a>
   <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
 </nav>
-<main>
+<main id="main">
 
 <h1>Writing</h1>
 <div class="meta">Reverse engineering · Windows internals · defensive tooling</div>
 <p class="lead">Long-form notes that go with the videos: what the mechanism is,
 where it breaks, and what actually helps. No exploit recipes.</p>
 <div class="grid">
+    <a class="card" href="/blog/live-wallpaper-workerw-rustyfiles.html">
+      <h3>Who owns the desktop? WorkerW, live wallpapers and the rustyfiles fork</h3>
+      <p>Live wallpaper apps draw into a WorkerW window behind your icons. How the Windows desktop hierarchy fits together, and how a fork of rustyfiles learned to see Welpeper Live.</p>
+    </a>
     <a class="card" href="/blog/discord-token-grabbers.html">
       <h3>How Discord token grabbers work — and how to stop them</h3>
       <p>A token is a bearer credential: whoever holds it is you. This is how grabbers find it, why file-only antivirus misses them, and the checks that actually help.</p>

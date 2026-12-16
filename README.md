@@ -11,6 +11,7 @@ Static HTML and CSS only: no trackers, no cookies, no external JavaScript.
 |---|---|
 | `/` | Profile, selected repositories, writing highlights, contact |
 | `/blog/` | Technical writing index |
+| `/blog/live-wallpaper-workerw-rustyfiles.html` | WorkerW, live wallpapers and the rustyfiles fork |
 | `/blog/discord-token-grabbers.html` | How token grabbers work and how to stop them |
 | `/blog/adb-fastboot-windows-guide.html` | ADB/fastboot diagnostics on Windows |
 | `/blog/android-dns-ad-blocking.html` | Rootless DNS filtering via `VpnService` |
@@ -18,12 +19,13 @@ Static HTML and CSS only: no trackers, no cookies, no external JavaScript.
 | `/press.html` | Bio, topics and media assets |
 | `/feed.xml` | RSS feed for the writing |
 | `/sitemap.xml` | Sitemap for search engines |
+| `/404.html` | Not-found page (served automatically by GitHub Pages) |
 
 ## Assets
 
-`assets/` holds the shared stylesheet, the social card (`og.png`), the YouTube
-channel banner and a thumbnail template. All images are PNG; `site.css` is the
-only stylesheet.
+`assets/` holds the shared stylesheet (`site.css`), the SVG favicon
+(`favicon.svg`), the social card (`og.png`), the YouTube channel banner and a
+thumbnail template. `site.css` is the only stylesheet.
 
 ## Editing
 

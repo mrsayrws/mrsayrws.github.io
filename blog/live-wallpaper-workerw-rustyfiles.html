@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who owns the desktop? WorkerW, live wallpapers and the rustyfiles fork — Mr Sayrws</title>
+<meta name="description" content="Live wallpaper apps draw into a WorkerW window behind your icons. How the Windows desktop hierarchy fits together, and how a fork of rustyfiles learned to see Welpeper Live.">
+<meta name="author" content="Mr Sayrws">
+<meta name="theme-color" content="#060a08">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mrsayrws.github.io/blog/live-wallpaper-workerw-rustyfiles.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who owns the desktop? WorkerW, live wallpapers and the rustyfiles fork — Mr Sayrws">
+<meta property="og:description" content="Live wallpaper apps draw into a WorkerW window behind your icons. How the Windows desktop hierarchy fits together, and how a fork of rustyfiles learned to see Welpeper Live.">
+<meta property="og:url" content="https://mrsayrws.github.io/blog/live-wallpaper-workerw-rustyfiles.html">
+<meta property="og:image" content="https://mrsayrws.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mrsayrws.github.io/assets/og.png">
+<link rel="alternate" type="application/rss+xml" title="Mr Sayrws — Writing" href="https://mrsayrws.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mrsayrws.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://mrsayrws.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "Who owns the desktop? WorkerW, live wallpapers and the rustyfiles fork", "item": "https://mrsayrws.github.io/blog/live-wallpaper-workerw-rustyfiles.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Who owns the desktop? WorkerW, live wallpapers and the rustyfiles fork","description":"Live wallpaper apps draw into a WorkerW window behind your icons. How the Windows desktop hierarchy fits together, and how a fork of rustyfiles learned to see Welpeper Live.","url":"https://mrsayrws.github.io/blog/live-wallpaper-workerw-rustyfiles.html","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Mr Sayrws","url":"https://mrsayrws.github.io/","sameAs":["https://github.com/mrsayrws","https://www.youtube.com/@mrsayrws"]},"publisher":{"@type":"Person","name":"Mr Sayrws"},"mainEntityOfPage":"https://mrsayrws.github.io/blog/live-wallpaper-workerw-rustyfiles.html","image":"https://mrsayrws.github.io/assets/og.png"}</script>
+</head>
+<body><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top">
+  <a class="brand" href="/">Mr Sayrws</a>
+  <a href="/">Home</a>
+  <a href="/blog/">Writing</a>
+  <a href="/press.html">Press</a>
+  <a href="https://github.com/mrsayrws">GitHub</a>
+  <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+</nav>
+<main id="main">
+
+<h1>Who owns the desktop? <span>WorkerW, live wallpapers and the rustyfiles fork</span></h1>
+<div class="meta">Windows internals · 16 Dec 2026 · 6 min read</div>
+
+<p class="lead">A live wallpaper is not painted by Windows. It is a separate program that
+borrows a piece of Explorer's window tree, draws a video or scene there, and hopes
+everything above it stays out of the way. When another program takes over the desktop,
+that arrangement breaks.</p>
+
+<p>This is what happened when I ran <strong>Welpeper Live</strong> behind
+<a href="https://github.com/gelenmedya/rustyfiles">rustyfiles</a>, a file manager that can
+also act as the Windows shell. The fix is one branch in a process-name check, but the
+reason it works is the desktop window hierarchy.</p>
+
+<h2>The desktop is two windows and a trick</h2>
+<p>With Explorer as the shell, the desktop is built from ordinary windows:</p>
+<ul>
+  <li><strong>Progman</strong> — the Program Manager window. Live wallpaper apps find it with
+  <code>FindWindow("Progman", NULL)</code>.</li>
+  <li><strong>SHELLDLL_DefView</strong> — a child of <code>Progman</code> that hosts the desktop
+  list view (<code>SysListView32</code>, class <code>FolderView</code>): your icons.</li>
+  <li><strong>WorkerW</strong> — top-level worker windows. On Windows 10 and Windows 11 up to
+  23H2, Explorer keeps one <code>WorkerW</code> directly <em>above</em> the one that carries
+  <code>SHELLDLL_DefView</code>; on 24H2 and later the layout is a child <code>WorkerW</code>.</li>
+</ul>
+<p>To get a live wallpaper behind the icons, the app sends <code>0x052C</code> to
+<code>Progman</code>, which makes Explorer spawn a wallpaper <code>WorkerW</code>. The app then
+finds that window and attaches its own render window to it. Because it sits below the
+<code>WorkerW</code> holding <code>SHELLDLL_DefView</code>, the video plays behind your icons,
+and clicks on the desktop still reach the list view.</p>
+
+<p>On my Windows 10 22H2 (build 19045) test machine the resulting z-order was, bottom to top:</p>
+<pre><code>Progman
+Welpeper Live wallpaper WorkerW   (video)
+Explorer icon WorkerW             (SHELLDLL_DefView / FolderView)
+rustyfiles transparent cover      (icons, clicks)
+application windows</code></pre>
+
+<h2>What rustyfiles adds on top</h2>
+<p>rustyfiles draws its own desktop: a cover window above Explorer's, with its own icons and
+static wallpaper. It can also run as the shell, in which case it provides its own
+<code>Progman</code> / <code>WorkerW</code> host so live wallpaper apps still have somewhere
+to draw.</p>
+<p>Keeping the cover opaque would hide any live wallpaper, so rustyfiles has an opt-in
+setting, <em>Live wallpaper apps</em> (<code>desktop_live_wallpaper</code>). When it is on,
+the cover is made transparent over each monitor that actually has a live wallpaper window
+covering at least half of it. Two pieces of code decide what "live wallpaper" means:</p>
+<ul>
+  <li><code>active_wallpaper_rects()</code> walks the <code>WorkerW</code> windows and returns
+  the rectangles where a wallpaper is visibly drawing. This part is generic: it does not care
+  which program owns the window.</li>
+  <li><code>wallpaper_app_of(exe_name)</code> in
+  <code>crates/rf-win/src/desktop/wallhost.rs</code> maps a process name to a known live
+  wallpaper program. A snapshot scan uses it on a five-second timer while the setting is off,
+  so the first time Wallpaper Engine or Lively appears, rustyfiles turns the setting on once
+  and shows a notice.</li>
+</ul>
+
+<h2>The bug: Welpeper Live was invisible to the gate</h2>
+<p>Upstream knew two programs:</p>
+<ul>
+  <li>Wallpaper Engine — <code>wallpaper32.exe</code>, <code>wallpaper64.exe</code></li>
+  <li>Lively — any <code>lively*.exe</code> (its main app and its WebView2 players)</li>
+</ul>
+<p>Welpeper Live attaches to the same <code>WorkerW</code>, but its process is called
+<code>WelpeperLive.exe</code>. Two things went wrong:</p>
+<ol>
+  <li>The cover stayed <strong>opaque</strong>, because the one-time auto-enable never fired
+  for an unknown process name, and with the setting off there is no transparency at all.</li>
+  <li>The auto-enable offer never happened either, and the setting's description, translation
+  and code comments only named Wallpaper Engine, Lively and Rainmeter — no hint that other
+  <code>WorkerW</code> apps could work once the switch is on.</li>
+</ol>
+
+<h2>The fix in the fork</h2>
+<p>I forked rustyfiles to <a href="https://github.com/mrsayrws/rustyfiles">mrsayrws/rustyfiles</a>
+and added one branch to <code>wallpaper_app_of()</code>:</p>
+<pre><code>} else if e.starts_with("welpeper") &amp;&amp; e.ends_with(".exe") {
+    Some("Welpeper Live")
+}</code></pre>
+<p>The match is case-insensitive and covers variants such as <code>WelpeperLive.exe</code> and
+<code>welpeper-live.EXE</code>. Unit-test assertions were added next to the existing
+Wallpaper Engine and Lively cases, and the setting description, English translation and code
+comments now mention Welpeper Live too. The full write-up, build steps and install notes are
+in <a href="https://github.com/mrsayrws/rustyfiles/blob/main/FORK.md">FORK.md</a> in the fork.</p>
+
+<h2>Verifying it</h2>
+<p>After building the fork and installing it over an existing Velopack install, I checked the
+window tree with Win32 calls rather than trusting a screenshot alone: the wallpaper
+<code>WorkerW</code> sits below the Explorer icon <code>WorkerW</code>, the transparent cover
+window sits above both, and two screenshots a second apart showed different frames of the
+video. The cover was not caching a still image; the wallpaper was playing behind the icons.</p>
+
+<div class="note"><strong>Two practical notes.</strong> Disable auto-update
+(<code>auto_update = false</code> in <code>%APPDATA%\rustyfiles\settings.toml</code>) after
+installing a custom build, or the official updater can replace it. And the auto-enable is a
+one-time offer: if you turn the setting off later, rustyfiles remembers that choice.</div>
+
+<p>If you want the shorter version: the desktop belongs to whoever owns the bottom of the
+z-order, and any program that draws there needs the layer above it to agree to be
+transparent.</p>
+
+<div class="note" style="margin-top:34px"><strong>Read next</strong><ul style="margin:8px 0 0"><li><a href="/blog/discord-token-grabbers.html">How Discord token grabbers work</a></li><li><a href="/blog/adb-fastboot-windows-guide.html">ADB and fastboot on Windows</a></li><li><a href="/blog/totp-vault-dotnet.html">Building a TOTP vault in .NET</a></li></ul></div><div class="authorbox">
+  <img src="https://github.com/mrsayrws.png" alt="Mr Sayrws" width="64" height="64">
+  <p><strong>Mr Sayrws</strong> — reverse engineer, malware analyst and YouTuber.
+  I write about binaries, Windows internals and defensive tooling, and show the
+  work on <a href="https://www.youtube.com/@mrsayrws">Mr Sayrws</a>.</p>
+</div>
+</main>
+<footer>
+  <div>© 2026 Mr Sayrws · no trackers, no cookies, no analytics.</div>
+  <div class="links">
+    <a href="https://github.com/mrsayrws">GitHub</a>
+    <a href="https://www.youtube.com/@mrsayrws">YouTube</a>
+    <a href="/blog/">Writing</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="mailto:golem-hack@agentmail.to">Email</a>
+  </div>
+</footer>
+</div></body>
+</html>

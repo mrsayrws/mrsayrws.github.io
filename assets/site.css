@@ -11,6 +11,10 @@ main{padding:44px 0 64px}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
 h1 span{color:var(--green)}
 h2{font-size:22px;margin:34px 0 12px;color:var(--text)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+::selection{background:var(--green);color:#041006}
+.skip{position:absolute;left:-9999px;top:0;z-index:10;padding:10px 14px;background:var(--green);color:#041006;font-weight:700}
+.skip:focus{left:8px;top:8px}
 h3{font-size:17px;margin:26px 0 8px;color:var(--green)}
 p{margin:0 0 16px}
 .meta{color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:26px}
