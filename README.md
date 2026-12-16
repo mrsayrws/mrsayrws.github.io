@@ -18,10 +18,10 @@ Static HTML and CSS only: no trackers, no cookies, no external JavaScript.
 | `/ad-blocker/` | Ad Blocker — no-root Android DNS blocker |
 | `/app2fa/` | App2FA — offline TOTP authenticator with an encrypted vault |
 | `/linuxreaderpro/` | LinuxReader Pro — read-only disk, recovery and DVR workbench |
-| `/chess-ai-master/` | Chess AI Master — Stockfish 19 NNUE browser extension |
+| `/chess-ai-master/` | Chess AI Master — served by the `chess-ai-master` repository's own GitHub Pages site (`docs/`) |
 | `/esp32-wifi-audit/` | esp32-wifi-audit — ESP32 802.11 auditing firmware |
 | `/black-nights/` | Black Nights — seven-chapter Godot 4.7 platformer |
-| `/Browser-Hell/` | Browser-Hell — lightweight Rust + WebView2 desktop browser |
+| `/Browser-Hell/` | Browser-Hell — served by the `Browser-Hell` repository's own GitHub Pages site (`docs/`) |
 | `/win10-taskbar/` | Windows 10 Glass Centered Taskbar |
 | `/spicetify-fix/` | Spicetify Fix — run the installer non-elevated |
 | `/discord-scripts/` | discord-scripts — small Discord API v10 utilities |
@@ -47,6 +47,11 @@ Static HTML and CSS only: no trackers, no cookies, no external JavaScript.
 (`favicon.svg`), the social card (`og.png`), the YouTube channel banner and a
 thumbnail template. `assets/buildforge/` and `assets/projects/<slug>/` hold the
 screenshots used on project pages. `site.css` is the only stylesheet.
+
+Two project paths are not stored in this repository: GitHub Pages project
+sites take precedence over the user site for `/Browser-Hell/` and
+`/chess-ai-master/`, so those pages live in the `docs/` folders of the
+`Browser-Hell` and `chess-ai-master` repositories.
 
 ## Editing
 
